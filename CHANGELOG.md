@@ -30,6 +30,16 @@ publishes it to PyPI through trusted publishing.
 There are no entries yet. Add them here under `### Added`, `### Changed`,
 `### Fixed` and so on.
 
+## [1.3.3] - 2026-11-08
+
+### Fixed
+
+- The data of xjyutping-tex 1.5.4: 吃飯 is *hek3 faan6* (我哋去吃飯). It was
+  *jaak3 faan6*, since 吃 is a variant of 喫 and rime reads the word 喫飯 with
+  the colloquial *jaak3*, which 喫飯 keeps. No text of the corpora with
+  Jyutping holds 吃, so the scores are unchanged.
+- `test_corpus_tuned_readings` checks 吃飯 and 喫飯.
+
 ## [1.3.2] - 2026-11-03
 
 ### Fixed

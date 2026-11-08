@@ -176,6 +176,9 @@ def test_corpus_tuned_readings(jyutping):
     assert jyutping.get_jyutping('一男一女', ' ') == 'jat1 naam4 jat1 neoi5'
     assert jyutping.get_jyutping('涼茶舖', ' ') == 'loeng4 caa4 pou2'
     assert jyutping.get_jyutping('越南河', ' ') == 'jyut6 naam4 ho2'
+    # 吃飯 is hek3 faan6, while rime's 喫飯 keeps the colloquial jaak3
+    assert jyutping.get_jyutping('我哋去吃飯', ' ') == 'ngo5 dei6 heoi3 hek3 faan6'
+    assert jyutping.get_jyutping('喫飯', ' ') == 'jaak3 faan6'
 
 
 def test_frequency_tie_break(jyutping):

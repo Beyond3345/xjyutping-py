@@ -2,7 +2,7 @@
 
 [![PyPI](https://img.shields.io/pypi/v/xjyutping)](https://pypi.org/project/xjyutping/)
 
-Version 1.3.2 (2026-11-03). Versions follow
+Version 1.3.3 (2026-11-08). Versions follow
 [Semantic Versioning](https://semver.org), and the history of the project is
 kept in
 [`CHANGELOG.md`](https://github.com/Beyond3345/xjyutping-py/blob/main/CHANGELOG.md).
