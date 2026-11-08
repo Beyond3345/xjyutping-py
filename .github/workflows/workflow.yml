@@ -26,16 +26,19 @@ jobs:
           python-version: '3.x'
       - run: pip install -e '.[test]' build
       - run: pytest tests
-      # the version in pyproject.toml, and whether PyPI already has it
+      # the version in pyproject.toml, and whether PyPI already has it: the
+      # project's list of releases is refreshed on every upload, while the
+      # page of a single version can stay cached as missing after it
       - id: version
+        shell: python
         run: |
-          version=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
-          status=$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/xjyutping/$version/json")
-          case $status in
-            200) echo "xjyutping $version is already on PyPI"; echo "new=false" >> "$GITHUB_OUTPUT" ;;
-            404) echo "xjyutping $version is new"; echo "new=true" >> "$GITHUB_OUTPUT" ;;
-            *) echo "PyPI answered $status for xjyutping $version"; exit 1 ;;
-          esac
+          import json, os, tomllib, urllib.request
+          version = tomllib.load(open('pyproject.toml', 'rb'))['project']['version']
+          with urllib.request.urlopen('https://pypi.org/pypi/xjyutping/json') as r:
+              new = version not in json.load(r)['releases']
+          print(f"xjyutping {version} is {'new' if new else 'already on PyPI'}")
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write(f"new={str(new).lower()}\n")
       - run: python -m build
       - uses: actions/upload-artifact@v7
         with:
