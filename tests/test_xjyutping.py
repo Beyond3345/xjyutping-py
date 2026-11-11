@@ -315,13 +315,13 @@ def test_lazy_leaves_user_readings():
 SIMPLIFIED_VECTORS = """
 银行里面有三只猫 simplified simplified 银行/ngan4.hong4/w 里面/leoi5.min6/w 有/jau5/s 三/saam1/s 只/zek3/s 猫/maau1/s
 我只有一只猫 simplified simplified 我/ngo5/s 只有/zi2.jau5/w 一/jat1/s 只/zek3/s 猫/maau1/s
-呢只狗好大只 simplified none 呢只/nei1.zek3/w 狗/gau2/s 好/hou2/m 大只/daai6.zek3/w
+呢只狗好大只 simplified none 呢/ni1/m 只/zek3/s 狗/gau2/s 好/hou2/m 大只/daai6.zek3/w
 佢只脚好痛 simplified none 佢/keoi5/s 只/zek3/s 脚/goek3/s 好/hou2/m 痛/tung3/s
 最多只可以落一百万 simplified none 最多/zeoi3.do1/w 只/zi2/s 可以/ho2.ji5/w 落/lok6/s 一/jat1/s 百万/baak3.maan6/w
 走咗二十几里路 simplified none 走/zau2/s 咗/zo2/s 二/ji6/s 十/sap6/s 几/gei2/s 里路/lei5.lou6/w
 公里 simplified none 公里/gung1.lei5/w
 皇后大道 simplified none 皇后/wong4.hau6/w 大道/daai6.dou6/w
-洗干净件衫，吹干头发 simplified simplified 洗/sai2/s 干净/gon1.zeng6/w 件衫/gin6.saam1/w 吹/ceoi1/s 干/gon1/s 头/tau4/s 发/faat3/s
+洗干净件衫，吹干头发 simplified simplified 洗/sai2/s 干净/gon1.zeng6/w 件衫/gin6.saam1/w 吹/ceoi1/s 干/gon1/s 头发/tau4.faat3/w
 放松啲，唔好郁 simplified none 放松/fong3.sung1/w 啲/di1/s 唔好/m4.hou2/w 郁/juk1/s
 回复佢个电话 simplified simplified 回复/wui4.fuk1/w 佢/keoi5/s 个/go3/s 电话/din6.waa2/w
 张台上面有只表 simplified simplified 张/zoeng1/s 台/toi2/s 上面/soeng6.min6/w 有只/jau5.zek3/w 表/biu2/s
