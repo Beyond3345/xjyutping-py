@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "xjyutping"
-version = "1.3.3"
+version = "2.0.0"
 description = "Convert Traditional Chinese text to Cantonese Jyutping (粵拼), with pronunciation chosen from context"
 readme = "README.md"
 requires-python = ">=3.8"
@@ -17,6 +17,7 @@ classifiers = [
     "Intended Audience :: Developers",
     "Intended Audience :: Education",
     "Natural Language :: Chinese (Traditional)",
+    "Natural Language :: Chinese (Simplified)",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",

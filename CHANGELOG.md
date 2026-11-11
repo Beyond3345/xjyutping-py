@@ -25,10 +25,38 @@ publishes it to PyPI through trusted publishing.
 
 # Part I: Releases
 
-## [Unreleased]
+## [2.0.0] - 2026-11-11
 
-There are no entries yet. Add them here under `### Added`, `### Changed`,
-`### Fixed` and so on.
+### Added
+
+- The `lazy` option for lazy sounds (懶音), as in xjyutping-tex: `Jyutping(lazy=True)`
+  turns n- into l-, drops ng-, drops the w of gw- and kw- before o and turns
+  syllabic ng into m (我國 *o5 gok3*); `lazy='all'` also turns final -ng into
+  -n and -k into -t (講 *gon2*). `get_jyutping`, `get_jyutpings`, `annotate`
+  and `segment` take `lazy=` to override it for one call. Readings set with
+  `set_jyutping` are left alone. Off by default.
+- Simplified characters. The `script` option, `'auto'` (default),
+  `'simplified'` or `'traditional'`, can be set for an instance or for one
+  call, like `lazy`. Each simplified character is looked up as the
+  traditional character it is read as, with a table of about 2,700 simplified
+  spellings of words and a few rules for characters standing alone (只 after
+  a number is *zek3*); the output keeps the characters as typed. `'auto'`
+  counts the simplified-only and the traditional-only characters of each
+  paragraph, and a paragraph without either follows the whole text, then
+  traditional. The new method `detect_script` returns what it finds. The
+  data is in the new files `simp.tsv`, `trad.tsv`, `simp_words.tsv`,
+  `simp_next.tsv` and `simp_prev.tsv`, which `tools/build-data.py` of
+  xjyutping-tex writes like the others. On the corpora turned into
+  simplified characters, 95.89% of the characters are read correctly, against
+  95.90% for the same text in traditional characters.
+- A word set with `set_jyutping` is found in both scripts.
+
+### Changed
+
+- The simplified-only characters (们, 这) left `chars.tsv`. In traditional
+  text they are now read as the character they stand for, so 馬来西亞, with a
+  stray 来, is the word *maa5 loi4 sai1 aa3*. Of 46,028 traditional texts of
+  the corpora, 4 are read differently from 1.3.3, all for this reason.
 
 ## [1.3.3] - 2026-11-08
 

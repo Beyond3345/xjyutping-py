@@ -41,7 +41,9 @@ they adapt share-alike material. They are built from:
     Infrastructure Development Workgroup (CanCLID),
     https://github.com/CanCLID/ToJyutping, BSD 2-Clause License (the notice
     is reproduced below);
-  * OpenCC HKVariants.txt and TWVariants.txt, Apache License 2.0;
+  * OpenCC HKVariants.txt and TWVariants.txt, and its simplified and
+    traditional character and phrase tables (STCharacters, STPhrases,
+    TSCharacters, TSPhrases), Apache License 2.0;
   * readings of 640 characters from the book data of 粵音資料集叢 by 石見田
     (https://github.com/jyutnet/cantonese-books-data), published without a
     licence statement and used with attribution;

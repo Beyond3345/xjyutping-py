@@ -2,15 +2,15 @@
 
 [![PyPI](https://img.shields.io/pypi/v/xjyutping)](https://pypi.org/project/xjyutping/)
 
-Version 1.3.3 (2026-11-08). Versions follow
+Version 2.0.0 (2026-11-11). Versions follow
 [Semantic Versioning](https://semver.org), and the history of the project is
 kept in
 [`CHANGELOG.md`](https://github.com/Beyond3345/xjyutping-py/blob/main/CHANGELOG.md).
 
 ## Overview
 
-This project is a Python package that converts Traditional Chinese text to
-Cantonese Jyutping (粵拼). It is aimed at developers and learners who need the
+This project is a Python package that converts Chinese text, in traditional
+or simplified characters, to Cantonese Jyutping (粵拼). It is aimed at developers and learners who need the
 Cantonese pronunciation of a text, for example to add Jyutping to subtitles,
 word lists or teaching material.
 
@@ -86,6 +86,64 @@ its web and Discord versions. Any other value raises `ValueError`.
 'houˊ²'
 ```
 
+### Lazy sounds
+
+`lazy` writes the readings with the lazy sounds (懶音) of everyday speech.
+It is off by default. Set it for an instance, `Jyutping(lazy=True)`, or for
+one call, `get_jyutping(..., lazy=True)` (also `get_jyutpings`, `annotate`
+and `segment`). Readings you set with `set_jyutping` are left as they are.
+
+| `lazy` | Changes |
+| --- | --- |
+| `False` (default) | none |
+| `True` | n- becomes l- (你 lei5), ng- is dropped (我 o5), gw- and kw- lose the w before o (國 gok3, 廣 gong2), ng alone becomes m (五 m5) |
+| `'all'` | also final -ng becomes -n and -k becomes -t (講 gon2, 國 got3) |
+
+```pycon
+>>> Jyutping(lazy=True).get_jyutping('我哋去廣州')
+'o5-dei6-heoi3-gong2-zau1'
+>>> j.get_jyutping('講國語', lazy='all')
+'gon2-got3-jyu5'
+```
+
+### Simplified characters
+
+Text in simplified characters is read as the same text in traditional
+characters would be, so 银行里面 is *ngan4 hong4 leoi5 min6* like 銀行裏面. The
+output always keeps the characters as you typed them. The `script` option
+says which script the text is in, and it takes three values,
+
+| `script` | Meaning |
+| --- | --- |
+| `'auto'` (default) | Each paragraph (blank lines separate them) is checked on its own. It is simplified if it has more simplified-only characters (们, 这) than traditional-only ones (們, 這), and traditional if it has fewer. A paragraph with as many, or with none of either, follows the whole text, and a text without either is read as traditional. |
+| `'simplified'` | The whole text is simplified. |
+| `'traditional'` | The whole text is traditional. Simplified-only characters such as 们 are still read. |
+
+Set it for an instance, `Jyutping(script='simplified')`, or for one call
+(`get_jyutping`, `get_jyutpings`, `annotate` and `segment`). Any other
+value raises `ValueError`. The method `detect_script` tells what `'auto'`
+sees in a text, `'simplified'`, `'traditional'` or `None`.
+
+```pycon
+>>> j.get_jyutping('银行里面有三只猫', ' ')
+'ngan4 hong4 leoi5 min6 jau5 saam1 zek3 maau1'
+>>> j.get_jyutping('里干只', ' ', script='simplified'), j.get_jyutping('里干只', ' ', script='traditional')
+('leoi5 gon1 zi2', 'lei5 gon1 zi2')
+>>> j.detect_script('这个'), j.detect_script('這個'), j.detect_script('只有')
+('simplified', 'traditional', None)
+```
+
+Some simplified characters stand for more than one traditional character,
+such as 只 (只, 隻), 干 (乾, 幹, 干), 后 (後, 后), 里 (裏, 里) and 发 (發, 髮).
+Inside a word the word decides. On its own such a character is read as the
+most usual of them (干 as 乾 *gon1*), unless the characters around it say
+otherwise (只 after a number is the classifier 隻 *zek3*). This works for
+most text, but it is a guess, so these
+characters are read wrongly more often than in traditional text. A short
+text that has only such shared characters, like 我只有三只, gives `'auto'`
+nothing to go on and is read as traditional. Pass `script='simplified'`
+when you know the script.
+
 ### Context and your own readings
 
 The reading of each character is chosen in three steps. First, the text is
@@ -120,7 +178,8 @@ The `set_jyutping` method works like `\setjyutping` in LaTeX. A single
 character gets a new default reading, while several characters, with one
 syllable each, become a word, which also wins a tie between two ways of
 splitting a run. A syllable count that does not match raises `ValueError`,
-and the settings belong to the `Jyutping` instance.
+and the settings belong to the `Jyutping` instance. A word you set is
+found in either script, whichever script you typed it in.
 
 ```pycon
 >>> j.set_jyutping('當我', 'dong3 ngo5')
@@ -165,19 +224,21 @@ syllable without one, such as 屋 *uk1* or 唔 *m4*.
 
 | | |
 | --- | --- |
-| `Jyutping(data_dir=None)` | Loads the data (from the package unless `data_dir` is given). |
+| `Jyutping(data_dir=None, lazy=False, script='auto')` | Loads the data (from the package unless `data_dir` is given). |
 | `get_jyutping(chars, splitter='-', tone_marks='numbers', convert='lower')` | Jyutping of a text. |
 | `get_jyutpings(chars, splitter='-', tone_marks='numbers', convert='lower', n=10)` | Combinations of readings. |
 | `annotate(text, tone_marks='numbers')` | `[(char, reading or None), ...]`, one per character. |
 | `segment(text)` | `[Segment(text, readings, type), ...]` for the Chinese text. |
 | `set_jyutping(text, reading)` | Your reading for a character or a word. |
+| `detect_script(text)` | `'simplified'`, `'traditional'` or `None`, as `script='auto'` decides. |
 | `get_initial(char, full=False)`, `get_initials(chars, splitter='-', full=False)` | Initials. |
 | `Jyutping.decode_jyutping(syllable, tone_marks)`, `Jyutping.convert_jyutping(syllable, convert)` | Format one syllable. |
 
 ## Data
 
-The data in `src/xjyutping/data/` (30 089 characters and about 104 000 words,
-each with how often it is used) is generated by `tools/build-data.py` in
+The data in `src/xjyutping/data/` (27 508 characters, 3 432 simplified-only
+characters read as one of them, and about 104 000 words, each with how often
+it is used) is generated by `tools/build-data.py` in
 [xjyutping-tex](https://github.com/Beyond3345/xjyutping-tex), from the
 sources credited below. Readings should therefore be fixed there, not in the
 TSV files. Where rime-cantonese gives a word several readings, the data takes

@@ -266,6 +266,163 @@ def test_set_jyutping_count_mismatch():
         j.set_jyutping(' ', 'si1')
 
 
+# --- lazy sounds -------------------------------------------------------------
+
+def test_lazy_default_off(jyutping):
+    assert jyutping.lazy is False
+    assert jyutping.get_jyutping('你我國五') == 'nei5-ngo5-gwok3-ng5'
+
+
+def test_lazy_rules():
+    j = Jyutping(lazy=True)
+    assert j.get_jyutping('你') == 'lei5'                         # n- -> l-
+    assert j.get_jyutping('我牛') == 'o5-au4'                     # ng- dropped
+    assert j.get_jyutping('國廣狂瓜') == 'gok3-gong2-kong4-gwaa1'  # gw, kw before o
+    assert j.get_jyutping('五唔') == 'm5-m4'                      # ng alone -> m
+    assert j.get_jyutping('講角') == 'gong2-gok3'                 # finals kept
+
+
+def test_lazy_all():
+    j = Jyutping(lazy='all')
+    assert j.get_jyutping('講角國五香港') == 'gon2-got3-got3-m5-hoen1-gon2'
+
+
+def test_lazy_override():
+    j = Jyutping(lazy=True)
+    assert j.get_jyutping('國', lazy=False) == 'gwok3'
+    assert j.get_jyutping('國', lazy='all') == 'got3'
+    assert j.get_jyutpings('國', lazy='all')[0] == 'got3'
+    assert j.annotate('我', tone_marks='fancy', lazy=True) == [('我', 'oˏ₅')]
+    assert Jyutping().segment('我', lazy=True) == [Segment('我', ['o5'], 's')]
+    for bad in ('yes', 2):
+        with pytest.raises(ValueError):
+            j.get_jyutping('國', lazy=bad)
+    with pytest.raises(ValueError):
+        Jyutping(lazy='some')
+
+
+def test_lazy_leaves_user_readings():
+    j = Jyutping(lazy='all')
+    j.set_jyutping('你', 'nei5')
+    j.set_jyutping('廣角', 'gwong2 gok3')
+    assert j.get_jyutping('你我廣角') == 'nei5-o5-gwong2-gok3'
+
+
+# --- simplified characters -------------------------------------------------
+
+# text, script, what detect_script says, segments as text/readings/type: the
+# test vectors of plans/simplified-data-format.md, section 9
+SIMPLIFIED_VECTORS = """
+银行里面有三只猫 simplified simplified 银行/ngan4.hong4/w 里面/leoi5.min6/w 有/jau5/s 三/saam1/s 只/zek3/s 猫/maau1/s
+我只有一只猫 simplified simplified 我/ngo5/s 只有/zi2.jau5/w 一/jat1/s 只/zek3/s 猫/maau1/s
+呢只狗好大只 simplified none 呢只/nei1.zek3/w 狗/gau2/s 好/hou2/m 大只/daai6.zek3/w
+佢只脚好痛 simplified none 佢/keoi5/s 只/zek3/s 脚/goek3/s 好/hou2/m 痛/tung3/s
+最多只可以落一百万 simplified none 最多/zeoi3.do1/w 只/zi2/s 可以/ho2.ji5/w 落/lok6/s 一/jat1/s 百万/baak3.maan6/w
+走咗二十几里路 simplified none 走/zau2/s 咗/zo2/s 二/ji6/s 十/sap6/s 几/gei2/s 里路/lei5.lou6/w
+公里 simplified none 公里/gung1.lei5/w
+皇后大道 simplified none 皇后/wong4.hau6/w 大道/daai6.dou6/w
+洗干净件衫，吹干头发 simplified simplified 洗/sai2/s 干净/gon1.zeng6/w 件衫/gin6.saam1/w 吹/ceoi1/s 干/gon1/s 头/tau4/s 发/faat3/s
+放松啲，唔好郁 simplified none 放松/fong3.sung1/w 啲/di1/s 唔好/m4.hou2/w 郁/juk1/s
+回复佢个电话 simplified simplified 回复/wui4.fuk1/w 佢/keoi5/s 个/go3/s 电话/din6.waa2/w
+张台上面有只表 simplified simplified 张/zoeng1/s 台/toi2/s 上面/soeng6.min6/w 有只/jau5.zek3/w 表/biu2/s
+吓到我，睇吓先 simplified none 吓/haak3/m 到/dou3/m 我/ngo5/s 睇/tai2/s 吓/haa5/m 先/sin1/s
+成只熊猫咁 simplified simplified 成/seng4/s 只/zek3/s 熊猫/hung4.maau1/w 咁/gam2/s
+佢话唔系咁 simplified none 佢/keoi5/s 话/waa6/s 唔系/m4.hai6/w 咁/gam2/s
+间铺执咗 simplified simplified 间/gaan1/m 铺/pou3/s 执/zap1/s 咗/zo2/s
+我都系咁噶，你知噶啦 simplified none 我/ngo5/s 都系/dou1.hai6/w 咁/gam2/s 噶/gaa3/m 你知/nei5.zi1/w 噶啦/gaa3.laa1/w
+准噶尔盆地 simplified simplified 准/zeon2/s 噶尔/got3.ji5/w 盆地/pun4.dei6/w
+準噶爾盆地 traditional traditional 準/zeon2/s 噶/got3/s 爾/ji5/s 盆地/pun4.dei6/w
+係咁噶 traditional traditional 係咁/hai6.gam2/w 噶/got3/s
+着紧 simplified simplified 着紧/zoek6.gan2/w
+吃饭未 simplified simplified 吃饭/hek3.faan6/w 未/mei6/s
+吃飯未 traditional traditional 吃飯/hek3.faan6/w 未/mei6/s
+吃屎 simplified none 吃屎/hek3.si2/w
+吃屎 traditional none 吃屎/hek3.si2/w
+我们来了 traditional simplified 我们/ngo5.mun4/w 来/loi4/s 了/liu5/s
+馬来西亞 traditional traditional 馬来西亞/maa5.loi4.sai1.aa3/w
+里干只 traditional none 里/lei5/s 干/gon1/s 只/zi2/s
+里干只 simplified none 里/leoi5/s 干/gon1/s 只/zi2/s
+苧 traditional none 苧/cyu5/s
+苧 simplified none 苧/ning4/s
+苎麻 simplified simplified 苎/cyu5/s 麻/maa4/s
+我只有三只 auto none 我/ngo5/s 只有/zi2.jau5/w 三/saam1/s 只/zi2/s
+这里有三只猫 auto simplified 这里/ze2.leoi5/w 有/jau5/s 三/saam1/s 只/zek3/s 猫/maau1/s
+這裏有三隻貓 auto traditional 這裏/ze2.leoi5/w 有/jau5/s 三/saam1/s 隻/zek3/s 貓/maau1/s
+呢度有三只猫，嗰度有兩隻狗 auto traditional 呢度/nei1.dou6/w 有/jau5/s 三/saam1/s 只/zi2/s 猫/maau1/s 嗰度/go2.dou6/w 有/jau5/s 兩/loeng5/s 隻/zek3/s 狗/gau2/s
+"""
+
+
+@pytest.mark.parametrize('line', SIMPLIFIED_VECTORS.strip().split('\n'))
+def test_simplified_vectors(line):
+    text, script, detected, *segments = line.split()
+    j = Jyutping(script=script)
+    assert ['%s/%s/%s' % (s.text, '.'.join(s.readings), s.type) for s in j.segment(text)] == segments
+    assert (j.detect_script(text) or 'none') == detected
+
+
+def test_script_option(jyutping):
+    assert jyutping.script == 'auto'
+    assert jyutping.get_jyutping('里干只', script='simplified') == 'leoi5-gon1-zi2'
+    assert jyutping.get_jyutping('里干只', script='traditional') == 'lei5-gon1-zi2'
+    assert jyutping.get_jyutpings('三只', script='simplified', n=1) == ['saam1-zek3']
+    assert jyutping.annotate('三只', script='simplified')[1] == ('只', 'zek3')
+    assert jyutping.segment('三只', script='simplified')[1] == Segment('只', ['zek3'], 's')
+    assert Jyutping(script='simplified').get_jyutping('里', script='traditional') == 'lei5'
+    for bad in ('trad', 'Simplified', ''):
+        with pytest.raises(ValueError):
+            jyutping.get_jyutping('里', script=bad)
+    with pytest.raises(ValueError):
+        Jyutping(script='hk')
+
+
+def test_simplified_only_characters_in_traditional_text(jyutping):
+    """们 is read in every mode, and the output keeps the typed characters."""
+    for script in ('auto', 'traditional', 'simplified'):
+        assert jyutping.get_jyutping('我们', script=script) == 'ngo5-mun4'
+    assert jyutping.annotate('这里') == [('这', 'ze2'), ('里', 'leoi5')]
+
+
+def test_detect_script(jyutping):
+    assert jyutping.detect_script('这个') == 'simplified'
+    assert jyutping.detect_script('這個') == 'traditional'
+    assert jyutping.detect_script('我只有三只') is None          # shared characters only
+    assert jyutping.detect_script('Hello') is None
+    assert jyutping.detect_script('馬来西亞華人') == 'traditional'  # a stray 来 is outvoted
+
+
+def test_auto_by_paragraph(jyutping):
+    """Each paragraph is detected on its own; one without evidence follows
+    the whole text, and a text without evidence is traditional."""
+    assert [r for _, r in jyutping.annotate('這裏有三隻\n\n这里有三只')] == \
+        ['ze2', 'leoi5', 'jau5', 'saam1', 'zek3', None, None, 'ze2', 'leoi5', 'jau5', 'saam1', 'zek3']
+    assert [r for _, r in jyutping.annotate('这个\n\n有三只')][-1] == 'zek3'
+    assert [r for _, r in jyutping.annotate('這個\n\n有三只')][-1] == 'zi2'
+    assert jyutping.get_jyutping('有三只') == 'jau5-saam1-zi2'
+
+
+def test_set_jyutping_both_scripts():
+    """A user's word is found as typed and in the other script."""
+    for script in ('simplified', 'traditional'):
+        j = Jyutping(script=script)
+        j.set_jyutping('回复', 'wui4 fuk6')
+        assert j.segment('回复') == [Segment('回复', ['wui4', 'fuk6'], 'u')]
+    j = Jyutping()
+    j.set_jyutping('當我', 'dong3 ngo5')
+    assert j.segment('当我', script='simplified') == [Segment('当我', ['dong3', 'ngo5'], 'u')]
+    j.set_jyutping('这个', 'ze5 go3')
+    assert j.segment('這個', script='simplified') == [Segment('這個', ['ze5', 'go3'], 'u')]
+    assert j.segment('這个', script='traditional') == [Segment('這个', ['ze5', 'go3'], 'u')]
+    j.set_jyutping('只', 'zek3')                # a character: as typed only
+    assert j.get_jyutping('只隻', script='simplified') == 'zek3-zek3'
+
+
+def test_lazy_and_simplified():
+    j = Jyutping(lazy=True, script='simplified')
+    assert j.get_jyutping('我们去广州') == 'o5-mun4-heoi3-gong2-zau1'
+    assert j.segment('你') == [Segment('你', ['lei5'], 's')]
+    assert Jyutping().get_jyutping('国语', lazy='all', script='simplified') == 'got3-jyu5'
+
+
 # --- annotate ----------------------------------------------------------------
 
 def test_annotate(jyutping):
