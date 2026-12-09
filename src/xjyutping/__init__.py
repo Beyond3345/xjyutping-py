@@ -15,7 +15,7 @@ from itertools import groupby, islice, product
 from pathlib import Path
 from typing import Dict, List, NamedTuple, Optional, Set, Tuple
 
-__version__ = '2.0.0'
+__version__ = '2.0.1'
 __all__ = ['Jyutping', 'Segment', 'TONE_MARKS']
 
 DATA_DIR = Path(__file__).resolve().with_name('data')
@@ -105,8 +105,10 @@ class Jyutping:
         rows = _table(d / 'simp.tsv')
         self._fold = {s: t for s, t, _ in rows}
         self._always = {s: t for s, t, cls in rows if cls == 'a'}
+        self._simp_only = set(self._always)
         for s, t in self._always.items():     # class a has no row in chars.tsv
             self._chars.setdefault(s, self._chars[t])
+        self._trad = {row[0] for row in _table(d / 'trad.tsv')}   # 們, 這, 後
         # compatibility ideographs (U+F900...) and Kangxi radicals (⼈) are
         # read as the characters they stand for, in every mode
         for lo, hi in ((0x2F00, 0x2FD5), (0xF900, 0xFAD9), (0x2F800, 0x2FA1D)):
@@ -115,7 +117,8 @@ class Jyutping:
                 if t != c and t in self._chars:
                     self._always[c] = self._fold[c] = t
                     self._chars.setdefault(c, self._chars[t])
-        self._trad = {row[0] for row in _table(d / 'trad.tsv')}   # 們, 這, 後
+                    if t in self._trad:
+                        self._trad.add(c)
         # simplified mode only: aliases (folded spelling -> readings, cost),
         # looked up before the words, and rules for a character standing
         # alone before (simp_next) or after (simp_prev) others
@@ -183,7 +186,7 @@ class Jyutping:
         """'simplified' if text has more simplified-only characters (们, 这)
         than traditional-only ones (們, 這), 'traditional' if fewer, None if
         as many.  Shared characters such as 后 and 只 count for nothing."""
-        n = sum((c in self._always) - (c in self._trad) for c in text)
+        n = sum((c in self._simp_only) - (c in self._trad) for c in text)
         return 'simplified' if n > 0 else 'traditional' if n < 0 else None
 
     def segment(self, text: str, lazy=None, script: Optional[str] = None) -> List[Segment]:

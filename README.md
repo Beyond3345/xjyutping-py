@@ -2,7 +2,7 @@
 
 [![PyPI](https://img.shields.io/pypi/v/xjyutping)](https://pypi.org/project/xjyutping/)
 
-Version 2.0.0 (2026-11-11). Versions follow
+Version 2.0.1 (2026-12-09). Versions follow
 [Semantic Versioning](https://semver.org), and the history of the project is
 kept in
 [`CHANGELOG.md`](https://github.com/Beyond3345/xjyutping-py/blob/main/CHANGELOG.md).
@@ -97,7 +97,7 @@ and `segment`). Readings you set with `set_jyutping` are left as they are.
 | --- | --- |
 | `False` (default) | none |
 | `True` | n- becomes l- (你 lei5), ng- is dropped (我 o5), gw- and kw- lose the w before o (國 gok3, 廣 gong2), ng alone becomes m (五 m5) |
-| `'all'` | also final -ng becomes -n and -k becomes -t (講 gon2, 國 got3) |
+| `'all'` | also final -ng becomes -n and -k becomes -t after aa, a, o and oe (講 gon2, 國 got3, 香 hoen1), not after i, u and e (星 stays sing1, 東 dung1) |
 
 ```pycon
 >>> Jyutping(lazy=True).get_jyutping('我哋去廣州')
@@ -299,7 +299,7 @@ We also thank the authors of the data sources,
   [rime-cantonese](https://github.com/rime/rime-cantonese) (粵語拼音輸入方案,
   CC BY 4.0), which gives the default readings and most of the words, and
   for [ToJyutping](https://github.com/CanCLID/ToJyutping) (BSD-2-Clause),
-  whose word list chooses between rime's readings of a word and adds 512
+  whose word list chooses between rime's readings of a word and adds 508
   words,
 - 石見田, for 粵音資料集叢 ([jyut.net](https://jyut.net/about), data at
   [jyutnet/cantonese-books-data](https://github.com/jyutnet/cantonese-books-data)),

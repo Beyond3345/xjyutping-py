@@ -564,6 +564,9 @@ def test_particle_ne1_before_zi2_bat1_gwo3(jyutping):
 def test_compatibility_characters(jyutping):
     assert jyutping.get_jyutping('⼈') == jyutping.get_jyutping('人')    # Kangxi radical
     assert jyutping.get_jyutping('車') == jyutping.get_jyutping('車')
+    assert jyutping.detect_script('⼈') is None
+    assert jyutping.detect_script('車') == 'traditional'
+    assert jyutping.get_jyutping('車里', ' ') == jyutping.get_jyutping('車里', ' ')
 
 
 def test_invisible_characters_keep_a_word(jyutping):
@@ -580,7 +583,9 @@ def test_corrections_2026_12_07(jyutping):
     # AA地 'somewhat A': the second A takes tone 2 (unless 1 or 2), 地 is dei2
     for text, want in [('熱熱地', 'jit6 jit2 dei2'), ('涼涼地', 'loeng4 loeng2 dei2'),
                        ('凍凍哋', 'dung3 dung2 dei2'), ('痕痕地', 'han4 han2 dei2'),
-                       ('香香地', 'hoeng1 hoeng1 dei2'), ('貴貴地', 'gwai3 gwai2 dei2')]:
+                       ('香香地', 'hoeng1 hoeng1 dei2'), ('貴貴地', 'gwai3 gwai2 dei2'),
+                       ('重重地', 'cung5 cung2 dei2'), ('韌韌地', 'ngan6 ngan2 dei2'),
+                       ('平平地', 'peng4 peng2 dei2'), ('輕輕地', 'heng1 heng1 dei2')]:
         assert jyutping.get_jyutping(text, splitter=' ') == want
     assert jyutping.get_jyutping('著西裝打呔', splitter=' ').startswith('zoek3')
     assert jyutping.get_jyutping('上晒堂', splitter=' ').startswith('soeng5')
