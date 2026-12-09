@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "xjyutping"
 version = "2.0.0"
-description = "Convert Traditional Chinese text to Cantonese Jyutping (粵拼), with pronunciation chosen from context"
+description = "Convert Chinese text, traditional or simplified, to Cantonese Jyutping (粵拼), with pronunciation chosen from context"
 readme = "README.md"
 requires-python = ">=3.8"
 # the code is MIT; the data files in src/xjyutping/data are CC BY-SA 4.0

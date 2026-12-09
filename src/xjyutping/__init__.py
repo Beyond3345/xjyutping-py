@@ -10,6 +10,7 @@ segmentation, so both give the same readings.  The API follows xpinyin::
     'ngo5-dei6-heoi3-ngan4-hong4'
 """
 import re
+import unicodedata
 from itertools import groupby, islice, product
 from pathlib import Path
 from typing import Dict, List, NamedTuple, Optional, Set, Tuple
@@ -31,11 +32,12 @@ CONVERTS = ('lower', 'upper', 'capitalize')
 SCRIPTS = ('auto', 'simplified', 'traditional')
 _INITIAL = re.compile(r'(?:ng|gw|kw|[bpmfdtnlgkhwzcsj])(?=[a-z])')
 # Lazy sounds (懶音): ng5 -> m5, ngo5 -> o5, nei5 -> lei5, gwok3 -> gok3;
-# with lazy='all' also gong2 -> gon2 and gok3 -> got3.
+# with lazy='all' also gong2 -> gon2 and gok3 -> got3, after aa, a, o and oe
+# only (星 sing1, 東 dung1 and 六 luk6 keep -ng and -k).
 _LAZY = [(re.compile(r'^ng(?=\d$)'), 'm'), (re.compile(r'^ng(?=[aeiou])'), ''),
          (re.compile(r'^n(?=[aeiou])'), 'l'), (re.compile(r'^([gk])w(?=o)'), r'\1')]
-_LAZY_ALL = _LAZY + [(re.compile(r'(?<=[aeiou])ng(?=\d$)'), 'n'),
-                     (re.compile(r'(?<=[aeiou])k(?=\d$)'), 't')]
+_LAZY_ALL = _LAZY + [(re.compile(r'(a|o|oe)ng(?=\d$)'), r'\1n'),
+                     (re.compile(r'(a|o|oe)k(?=\d$)'), r'\1t')]
 
 
 class Segment(NamedTuple):
@@ -105,6 +107,14 @@ class Jyutping:
         self._always = {s: t for s, t, cls in rows if cls == 'a'}
         for s, t in self._always.items():     # class a has no row in chars.tsv
             self._chars.setdefault(s, self._chars[t])
+        # compatibility ideographs (U+F900...) and Kangxi radicals (⼈) are
+        # read as the characters they stand for, in every mode
+        for lo, hi in ((0x2F00, 0x2FD5), (0xF900, 0xFAD9), (0x2F800, 0x2FA1D)):
+            for c in map(chr, range(lo, hi + 1)):
+                t = unicodedata.normalize('NFKC', c)
+                if t != c and t in self._chars:
+                    self._always[c] = self._fold[c] = t
+                    self._chars.setdefault(c, self._chars[t])
         self._trad = {row[0] for row in _table(d / 'trad.tsv')}   # 們, 這, 後
         # simplified mode only: aliases (folded spelling -> readings, cost),
         # looked up before the words, and rules for a character standing
@@ -156,6 +166,8 @@ class Jyutping:
             self._user_chars[text] = syllables[0]
             return
         reading = ' '.join(syllables)
+        for c, s in zip(text, syllables):   # a character missing from the data
+            self._chars.setdefault(c, (s, [], False))
         base = ''.join(self._always.get(c, c) for c in text)
         for w in (text, base, self._canon(base)):
             self._words[w] = reading
@@ -200,6 +212,7 @@ class Jyutping:
             return self.convert_jyutping(self.decode_jyutping(s, tone_marks), convert)
         fmt('')                                  # reject unknown styles early
         readings = self._readings(chars, lazy, script)
+        simp = self._modes(chars, self._script(script))
         options: List[List[str]] = []
         for han, group in groupby(range(len(chars)), lambda i: readings[i] is not None):
             idx = list(group)
@@ -209,7 +222,8 @@ class Jyutping:
                     options.append([stretch])
                 continue
             for i in idx:
-                default, others, _ = self._chars.get(chars[i], (readings[i], [], False))
+                c = (self._fold if simp[i] else self._always).get(chars[i], chars[i])
+                default, others, _ = self._chars.get(c, (readings[i], [], False))
                 forms = [fmt(r) for r in [readings[i]]
                          + [_lazy(r, lazy) for r in [default] + others]]
                 options.append(list(dict.fromkeys(forms)))
@@ -289,6 +303,8 @@ class Jyutping:
             if c in self._chars:
                 run.append(i)
                 newlines = 0
+                continue
+            if c in '\u200b\u200c\u200d\u2060\ufeff':   # invisible: not a break
                 continue
             if c in ' \t\r\n':      # TeX ends a line at LF, CR or CRLF
                 newlines += c == '\n' or (c == '\r' and text[i + 1:i + 2] != '\n')

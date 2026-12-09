@@ -25,6 +25,27 @@ publishes it to PyPI through trusted publishing.
 
 # Part I: Releases
 
+## [Unreleased]
+
+### Fixed
+
+- AA地 "somewhat A" (熱熱地 jit6 jit2 dei2, 凍凍地 dung3 dung2 dei2): the
+  second A takes tone 2 unless it is tone 1 or 2, and 地 is dei2, for 62
+  common adjectives and every such word of the sources (teachers'
+  corrections of 2026-12-07).
+- 著西裝 zoek3, 上 before 晒 soeng5 (上晒堂), 樂而忘返 faan2.
+- `set_jyutping` with a word that contains a character missing from the
+  data did nothing; such a character now takes its syllable in the word.
+- `lazy='all'` turned -ng and -k into -n and -t after every vowel (星
+  *sin1*, 東 *dun1*); it now does so only after aa, a, o and oe.
+- The rule for the particle 呢 *ne1* before 只不過 never applied (data).
+- Kangxi radicals (⼈) and compatibility ideographs (U+F900…) had no
+  reading; they are read as the characters they stand for.
+- A zero-width space, joiner or byte-order mark inside a word split it.
+- In simplified text, `get_jyutpings` listed the other readings of the
+  character as typed (后) instead of the one it is read as (後).
+- The package description no longer says traditional text only.
+
 ## [2.0.0] - 2026-11-11
 
 ### Added

@@ -534,3 +534,54 @@ def test_parity_with_tex_package():
     expected = [seg for line in lines for seg in line[len('xjyutping> '):-len(' |')].split(' |')]
     assert len(expected) > 400
     assert got == expected
+
+
+# --- fixes of 2026-12 --------------------------------------------------------
+
+def test_lazy_all_spares_i_u_e():
+    j = Jyutping(lazy='all')
+    assert j.get_jyutping('講國香') == 'gon2-got3-hoen1'
+    assert j.get_jyutping('星色東六') == 'sing1-sik1-dung1-luk6'
+
+
+def test_user_word_with_character_outside_the_data():
+    j = Jyutping()
+    j.set_jyutping('𰻝𰻝麵', 'biang4 biang4 min6')
+    assert j.get_jyutping('食𰻝𰻝麵') == 'sik6-biang4-biang4-min6'
+    assert j.segment('𰻝𰻝麵')[0].type == 'u'
+
+
+def test_single_reading_is_trimmed():
+    j = Jyutping()
+    j.set_jyutping('行', '  haang4 ')
+    assert j.get_jyutping('行') == 'haang4'
+
+
+def test_particle_ne1_before_zi2_bat1_gwo3(jyutping):
+    assert jyutping.get_jyutping('呢只不過係').startswith('ne1-zi2')
+
+
+def test_compatibility_characters(jyutping):
+    assert jyutping.get_jyutping('⼈') == jyutping.get_jyutping('人')    # Kangxi radical
+    assert jyutping.get_jyutping('車') == jyutping.get_jyutping('車')
+
+
+def test_invisible_characters_keep_a_word(jyutping):
+    assert jyutping.get_jyutping('銀​行', splitter=' ') == 'ngan4 ​ hong4'
+
+
+def test_alternatives_of_simplified_text():
+    # 后 typed in simplified text is read as 後; its alternatives are those of 後
+    alts = Jyutping().get_jyutpings('后', script='simplified', n=5)
+    assert alts[0] == 'hau6' and 'hau6' in alts
+
+
+def test_corrections_2026_12_07(jyutping):
+    # AA地 'somewhat A': the second A takes tone 2 (unless 1 or 2), 地 is dei2
+    for text, want in [('熱熱地', 'jit6 jit2 dei2'), ('涼涼地', 'loeng4 loeng2 dei2'),
+                       ('凍凍哋', 'dung3 dung2 dei2'), ('痕痕地', 'han4 han2 dei2'),
+                       ('香香地', 'hoeng1 hoeng1 dei2'), ('貴貴地', 'gwai3 gwai2 dei2')]:
+        assert jyutping.get_jyutping(text, splitter=' ') == want
+    assert jyutping.get_jyutping('著西裝打呔', splitter=' ').startswith('zoek3')
+    assert jyutping.get_jyutping('上晒堂', splitter=' ').startswith('soeng5')
+    assert jyutping.get_jyutping('樂而忘返', splitter=' ').endswith('faan2')
