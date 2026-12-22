@@ -1,5 +1,8 @@
 """Tests for xjyutping, following xpinyin's tests where they make sense."""
+import os
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -616,3 +619,16 @@ def test_corrections_2026_12_07(jyutping):
     assert jyutping.get_jyutping('著西裝打呔', splitter=' ').startswith('zoek3')
     assert jyutping.get_jyutping('上晒堂', splitter=' ').startswith('soeng5')
     assert jyutping.get_jyutping('樂而忘返', splitter=' ').endswith('faan2')
+
+
+def test_command_line():
+    def run(*args, stdin=''):
+        env = dict(os.environ, PYTHONPATH=str(DATA_DIR.parents[1]))
+        out = subprocess.run([sys.executable, '-m', 'xjyutping', *args], env=env,
+                             input=stdin.encode(), stdout=subprocess.PIPE, check=True)
+        return out.stdout.decode().splitlines()
+
+    assert run('銀行', '行路') == ['ngan4 hong4 haang4 lou6']
+    assert run('--tone-marks', 'none', '--splitter', '-', '--lazy', '我') == ['o']
+    # a line per line; 里 is read in the script of its paragraph
+    assert run(stdin='\ufeff这里\r\n里\n') == ['ze2 leoi5', 'leoi5']

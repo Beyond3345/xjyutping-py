@@ -63,6 +63,21 @@ The main method is `get_jyutping`, which returns the Jyutping of a text,
 [('銀', 'ngan4'), ('行', 'hong4'), (' ', None), ('A', None), ('T', None), ('M', None)]
 ```
 
+### Command line
+
+`python -m xjyutping` converts the text given to it, or standard input (read
+as UTF-8) when there is none, one line of output for each line,
+
+```console
+$ python -m xjyutping 我哋去銀行
+ngo5 dei6 heoi3 ngan4 hong4
+$ python -m xjyutping --tone-marks none --lazy < lyrics.txt
+```
+
+The options are `--splitter` (a space by default), `--tone-marks`
+(`numbers`, `none`, `fancy` or `discord`), `--lazy` (or `--lazy-all`, for `lazy='all'`) and
+`--script`; `--help` lists them.
+
 ### Tone styles
 
 The `tone_marks` argument works with `get_jyutping`, `get_jyutpings` and

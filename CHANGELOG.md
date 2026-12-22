@@ -31,6 +31,9 @@ publishes it to PyPI through trusted publishing.
 
 - `get_initial` and `get_initials` take `lazy` and `script`, as the other
   methods do.
+- A command line, `python -m xjyutping`, which converts its arguments or
+  standard input, line by line.
+- A `py.typed` marker, so type checkers use the annotations of the package.
 
 ### Fixed
 
@@ -40,6 +43,8 @@ publishes it to PyPI through trusted publishing.
 
 ### Changed
 
+- The tests run on Python 3.8, the oldest version supported, as well as on
+  the newest before a release is published.
 - `pytest` tests the checkout even if another xjyutping is installed; the
   tests need pytest 7 or later.
 - The README says that a single character's reading set with `set_jyutping`

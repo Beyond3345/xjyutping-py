@@ -22,6 +22,7 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
     "Topic :: Text Processing :: Linguistic",
+    "Typing :: Typed",
 ]
 
 [project.urls]
@@ -41,4 +42,4 @@ pythonpath = ["src"]      # test this checkout, not an installed xjyutping
 where = ["src"]
 
 [tool.setuptools.package-data]
-xjyutping = ["data/*.tsv"]
+xjyutping = ["data/*.tsv", "py.typed"]

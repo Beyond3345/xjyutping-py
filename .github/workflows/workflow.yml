@@ -15,7 +15,21 @@ permissions:
   contents: read
 
 jobs:
+  # the oldest Python that requires-python promises; the build job tests the
+  # newest.  Nothing is installed but pytest, which finds src/ by itself: the
+  # build backend (setuptools 77) no longer runs on 3.8.
+  oldest:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.8'
+      - run: pip install pytest
+      - run: pytest tests
+
   build:
+    needs: oldest
     runs-on: ubuntu-latest
     outputs:
       new: ${{ steps.version.outputs.new }}
