@@ -639,6 +639,13 @@ def test_words_do_not_undo_the_rules(jyutping):
     assert jyutping.get_jyutping('咁呢，咁又點', ' ') == 'gam2 ne1 ， gam2 jau6 dim2'
 
 
+def test_shops_in_hong(jyutping):
+    for text, last in (('金行', 'hong2'), ('鐘錶行', 'hong2'), ('钟表行', 'hong2'), ('糧行', 'hong2'),
+                       ('五金行業', 'hong4 jip6'), ('地產行情', 'hong4 cing4'), ('不當行為', 'hang4 wai4'),
+                       ('程咬金行入嚟', 'haang4 jap6 lai4'), ('見到呂布行入嚟', 'haang4 jap6 lai4')):
+        assert jyutping.get_jyutping(text, ' ').endswith(last), text
+
+
 def test_corrections_2026_12_07(jyutping):
     # AA地 'somewhat A': the second A takes tone 2 (unless 1 or 2), 地 is dei2
     for text, want in [('熱熱地', 'jit6 jit2 dei2'), ('涼涼地', 'loeng4 loeng2 dei2'),

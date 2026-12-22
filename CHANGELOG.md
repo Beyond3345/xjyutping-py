@@ -49,6 +49,11 @@ publishes it to PyPI through trusted publishing.
   simplified character missed its words and rules: in simplified text U+2FA5
   for 里 read *lei5* instead of leoi5.
 - 呢趟 "this trip" is ni1 tong3, and 咁呢 and 咁又 are gam2 ne1 and gam2 jau6.
+- 行 "shop, firm" is hong2 in 金行, 錶行, 手錶行, 鐘錶行, 米行, 布行, 五金行,
+  地產行, 電器行, 樂器行, 唱片行, 典當行 and 中資行, which were read haang4,
+  and in 糧行, which was hong4 (words.hk; 車行 and 藥行 were right before).
+  花行, 魚行, 書行 and 水果行 stay haang4: in transcripts of speech 行 after
+  these is nearly always "walk".
 
 ### Changed
 
