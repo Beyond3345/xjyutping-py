@@ -581,6 +581,17 @@ def test_compatibility_characters(jyutping):
     assert jyutping.get_jyutping('車里', ' ') == jyutping.get_jyutping('車里', ' ')
 
 
+def test_compatibility_characters_in_words(jyutping):
+    for typed, plain in (('銀\u2f8f', '銀行'), ('\ufa16肉', '猪肉'), ('公\u2fa5', '公里'),
+                         ('这\u2fa5有三只', '这里有三只')):
+        assert jyutping.get_jyutping(typed) == jyutping.get_jyutping(plain)
+        assert ''.join(s.text for s in jyutping.segment(typed)) == typed
+        assert jyutping.detect_script(typed) == jyutping.detect_script(plain)
+    j = Jyutping()
+    j.set_jyutping('\u2f08', 'jan4')
+    assert j.get_jyutping('人') == j.get_jyutping('\u2f08') == 'jan4'
+
+
 @pytest.mark.parametrize('c', ['\u200b', '\ufe00', '\U000e0100'])
 def test_invisible_characters_keep_a_word(jyutping, c):
     assert jyutping.get_jyutping('銀' + c + '行' + c) == 'ngan4-hong4'

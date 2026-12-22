@@ -117,15 +117,14 @@ class Jyutping:
             self._chars.setdefault(s, self._chars[t])
         self._trad = {row[0] for row in _table(d / 'trad.tsv')}   # 們, 這, 後
         # compatibility ideographs (U+F900...) and Kangxi radicals (⼈) are
-        # read as the characters they stand for, in every mode
+        # taken for the characters they stand for before anything is looked up
+        self._compat: Dict[int, str] = {}
         for lo, hi in ((0x2F00, 0x2FD5), (0xF900, 0xFAD9), (0x2F800, 0x2FA1D)):
             for c in map(chr, range(lo, hi + 1)):
                 t = unicodedata.normalize('NFKC', c)
                 if t != c and t in self._chars:
-                    self._always[c] = self._fold[c] = t
-                    self._chars.setdefault(c, self._chars[t])
-                    if t in self._trad:
-                        self._trad.add(c)
+                    self._compat[ord(c)] = t
+                    self._chars[c] = self._chars[t]
         # simplified mode only: aliases (folded spelling -> readings, cost),
         # looked up before the words, and rules for a character standing
         # alone before (simp_next) or after (simp_prev) others
@@ -169,7 +168,7 @@ class Jyutping:
         Whitespace in text is ignored, as \\setjyutping ignores it.  A word is
         found in either script, a character only as typed (只 is not 隻).  The
         syllables are taken as they are, whether they are Jyutping or not."""
-        text = re.sub('[ \t\r\n]', '', text)
+        text = re.sub('[ \t\r\n]', '', text).translate(self._compat)
         syllables = reading.split()
         if not text or len(syllables) != len(text):
             raise ValueError('%r has %d character(s) but %r has %d syllable(s)'
@@ -195,7 +194,8 @@ class Jyutping:
         """'simplified' if text has more simplified-only characters (们, 这)
         than traditional-only ones (們, 這), 'traditional' if fewer, None if
         as many.  Shared characters such as 后 and 只 count for nothing."""
-        n = sum((c in self._simp_only) - (c in self._trad) for c in text)
+        n = sum((c in self._simp_only) - (c in self._trad)
+                for c in text.translate(self._compat))
         return 'simplified' if n > 0 else 'traditional' if n < 0 else None
 
     def segment(self, text: str, lazy=None, script: Optional[str] = None) -> List[Segment]:
@@ -225,6 +225,7 @@ class Jyutping:
         fmt('')                                  # reject unknown styles early
         readings = self._readings(chars, lazy, script)
         simp = self._modes(chars, self._script(script))
+        plain = chars.translate(self._compat)
         options: List[List[str]] = []
         for han, group in groupby(range(len(chars)), lambda i: readings[i] is not None):
             idx = list(group)
@@ -236,7 +237,7 @@ class Jyutping:
                     options.append([stretch])
                 continue
             for i in idx:
-                c = (self._fold if simp[i] else self._always).get(chars[i], chars[i])
+                c = (self._fold if simp[i] else self._always).get(plain[i], plain[i])
                 default, others, _ = self._chars.get(c, (readings[i], [], False))
                 forms = [fmt(r) for r in [readings[i]]
                          + [_lazy(r, lazy) for r in [default] + others]]
@@ -346,6 +347,7 @@ class Jyutping:
         to the one it is read as (class a always, class s if simp), and in
         canon, base with the variant shapes folded; in simplified mode the
         aliases and the simplified rules come first."""
+        typed, run = run, run.translate(self._compat)
         fold = self._fold if simp else self._always
         base = ''.join(fold.get(c, c) for c in run)
         n, canon = len(run), self._canon(base)
@@ -388,9 +390,9 @@ class Jyutping:
             text = run[i:j]
             if j - i > 1:
                 readings, _, kind = find(i, j)
-                segments.append(Segment(text, readings.split(), kind))
+                segments.append(Segment(typed[i:j], readings.split(), kind))
             elif text in self._user_chars:
-                segments.append(Segment(text, [self._user_chars[text]], 'u'))
+                segments.append(Segment(typed[i], [self._user_chars[text]], 'u'))
             else:
                 default, _, polyphone = self._chars[base[i]]
                 reading = (simp and self._snext.get(canon[i:i + 3])
@@ -400,7 +402,7 @@ class Jyutping:
                            or simp and i and self._prev.get(canon[i - 1:i + 1]))
                 if not reading:
                     reading = self._finals.get(base[i], default) if j == n else default
-                segments.append(Segment(text, [reading], 'm' if polyphone else 's'))
+                segments.append(Segment(typed[i], [reading], 'm' if polyphone else 's'))
         if lazy:        # the user's readings are left as they are
             segments = [s if s.type == 'u' else
                         s._replace(readings=[_lazy(r, lazy) for r in s.readings])

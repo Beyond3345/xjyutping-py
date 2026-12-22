@@ -45,6 +45,9 @@ publishes it to PyPI through trusted publishing.
 - `get_jyutping` and `get_jyutpings` gave an invisible character (a zero-width
   space, a variation selector) between or after Chinese characters a piece of
   its own, which showed as a double splitter. `annotate` still lists it.
+- Kangxi radicals (U+2F08 for 人) and compatibility ideographs that stand for a
+  simplified character missed its words and rules: in simplified text U+2FA5
+  for 里 read *lei5* instead of leoi5.
 - 呢趟 "this trip" is ni1 tong3, and 咁呢 and 咁又 are gam2 ne1 and gam2 jau6.
 
 ### Changed
