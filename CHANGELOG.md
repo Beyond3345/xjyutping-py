@@ -33,6 +33,8 @@ publishes it to PyPI through trusted publishing.
   methods do.
 - A command line, `python -m xjyutping`, which converts its arguments or
   standard input, line by line.
+- `Jyutping(linebreak=True)`, for lyrics and lists: a line break ends a run,
+  so no word is looked up across two lines.
 - A `py.typed` marker, so type checkers use the annotations of the package.
 
 ### Fixed
@@ -40,6 +42,10 @@ publishes it to PyPI through trusted publishing.
 - A variation selector (U+FE00 to U+FE0F, U+E0100 to U+E01EF) inside a word
   split it, so 銀 with a selector before 行 read *haang4*.
 - With `script='auto'`, two carriage returns did not separate paragraphs.
+- `get_jyutping` and `get_jyutpings` gave an invisible character (a zero-width
+  space, a variation selector) between or after Chinese characters a piece of
+  its own, which showed as a double splitter. `annotate` still lists it.
+- 呢趟 "this trip" is ni1 tong3, and 咁呢 and 咁又 are gam2 ne1 and gam2 jau6.
 
 ### Changed
 

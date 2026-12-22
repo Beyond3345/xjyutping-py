@@ -158,7 +158,23 @@ most text, but it is a guess, so these
 characters are read wrongly more often than in traditional text. A short
 text that has only such shared characters, like 我只有三只, gives `'auto'`
 nothing to go on and is read as traditional. Pass `script='simplified'`
-when you know the script.
+when you know the script. The LaTeX package reads such a text in the script
+of the last scope before it that had one, while here every call stands on its
+own.
+
+### Line breaks
+
+A line break inside a paragraph does not end a word, as in LaTeX, so a text
+wrapped in the middle of 銀行 is still read right. In lyrics and lists, where
+the line ends are meant, use `Jyutping(linebreak=True)`, which never looks a
+word up across two lines (the `linebreak` option of the LaTeX package).
+
+```pycon
+>>> [r for _, r in j.annotate('銀\n行路') if r]
+['ngan4', 'hong4', 'lou6']
+>>> [r for _, r in Jyutping(linebreak=True).annotate('銀\n行路') if r]
+['ngan4', 'haang4', 'lou6']
+```
 
 ### Context and your own readings
 
@@ -243,7 +259,7 @@ syllable without one, such as 屋 *uk1* or 唔 *m4*.
 
 | | |
 | --- | --- |
-| `Jyutping(data_dir=None, lazy=False, script='auto')` | Loads the data (from the package unless `data_dir` is given). |
+| `Jyutping(data_dir=None, lazy=False, script='auto', linebreak=False)` | Loads the data (from the package unless `data_dir` is given). |
 | `get_jyutping(chars, splitter='-', tone_marks='numbers', convert='lower')` | Jyutping of a text. |
 | `get_jyutpings(chars, splitter='-', tone_marks='numbers', convert='lower', n=10)` | Combinations of readings. |
 | `annotate(text, tone_marks='numbers')` | `[(char, reading or None), ...]`, one per character. |

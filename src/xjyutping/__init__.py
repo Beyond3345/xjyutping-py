@@ -77,8 +77,9 @@ class Jyutping:
     """
 
     def __init__(self, data_dir: Optional[str] = None, lazy=False,
-                 script: str = 'auto') -> None:
+                 script: str = 'auto', linebreak: bool = False) -> None:
         d = Path(data_dir) if data_dir else DATA_DIR
+        self.linebreak = linebreak      # does a line break end a run?
         self.lazy = self._lazy_level(lazy)
         self.script = self._script(script)
         # char -> (default reading, other readings, polyphone?); a fifth
@@ -228,8 +229,10 @@ class Jyutping:
         for han, group in groupby(range(len(chars)), lambda i: readings[i] is not None):
             idx = list(group)
             if not han:     # kept as it is, but not spaces between characters
-                stretch = chars[idx[0]:idx[-1] + 1]
-                if not (stretch.isspace() and 0 < idx[0] and idx[-1] + 1 < len(chars)):
+                stretch = chars[idx[0]:idx[-1] + 1]     # nor what shows nothing
+                shown = ''.join(c for c in stretch if c not in _INVISIBLE)
+                between = 0 < idx[0] and idx[-1] + 1 < len(chars)
+                if shown.strip() or len(stretch) == len(chars) or shown and not between:
                     options.append([stretch])
                 continue
             for i in idx:
@@ -307,8 +310,9 @@ class Jyutping:
     def _runs(self, text: str) -> List[List[int]]:
         """Positions of the Chinese characters of each run.  Anything else
         ends a run, except spaces and single line breaks between two
-        characters (a blank line does end it).  A character missing from
-        the data that has a set_jyutping reading is a run of its own."""
+        characters (a blank line does end it, and with linebreak any line
+        end does).  A character missing from the data that has a
+        set_jyutping reading is a run of its own."""
         runs: List[List[int]] = []
         run: List[int] = []
         newlines = 0
@@ -321,7 +325,7 @@ class Jyutping:
                 continue
             if c in ' \t\r\n':      # TeX ends a line at LF, CR or CRLF
                 newlines += c == '\n' or (c == '\r' and text[i + 1:i + 2] != '\n')
-                if newlines < 2:
+                if newlines < (1 if self.linebreak else 2):
                     continue
             if run:
                 runs.append(run)

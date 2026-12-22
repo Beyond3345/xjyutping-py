@@ -209,6 +209,15 @@ def test_runs(jyutping):
     assert jyutping.get_jyutping('銀，行') == 'ngan4-，-haang4'
 
 
+@pytest.mark.parametrize('end', ['\n', '\r', '\r\n', ' \n '])
+def test_linebreak(jyutping, end):
+    j = Jyutping(linebreak=True)
+    text = '銀' + end + '行路'
+    assert [r for _, r in j.annotate(text) if r] == ['ngan4', 'haang4', 'lou6']
+    assert [r for _, r in jyutping.annotate(text) if r] == ['ngan4', 'hong4', 'lou6']
+    assert j.get_jyutping('銀 行') == 'ngan4-hong4'
+
+
 def test_runs_cr_line_ends(jyutping):
     # TeX ends a line at LF, CR or CRLF (frozen from the TeX package's log)
     assert jyutping.get_jyutping('佢好辛苦呢\r\r銀\r\r行') == 'keoi5-hou2-san1-fu2-ne1-ngan4-haang4'
@@ -572,8 +581,13 @@ def test_compatibility_characters(jyutping):
     assert jyutping.get_jyutping('車里', ' ') == jyutping.get_jyutping('車里', ' ')
 
 
-def test_invisible_characters_keep_a_word(jyutping):
-    assert jyutping.get_jyutping('銀​行', splitter=' ') == 'ngan4 ​ hong4'
+@pytest.mark.parametrize('c', ['\u200b', '\ufe00', '\U000e0100'])
+def test_invisible_characters_keep_a_word(jyutping, c):
+    assert jyutping.get_jyutping('銀' + c + '行' + c) == 'ngan4-hong4'
+    assert jyutping.get_jyutping('銀 ' + c + '行') == 'ngan4-hong4'
+    assert jyutping.get_jyutping('行' + c + ' ') == 'haang4-' + c + ' '     # as a space alone
+    assert jyutping.get_jyutping(c) == c
+    assert jyutping.get_jyutping('❤\ufe0f行') == '❤\ufe0f-haang4'
 
 
 @pytest.mark.parametrize('c', ['\ufe00', '\ufe0f', '\U000e0100', '\U000e01ef'])
@@ -606,6 +620,12 @@ def test_alternatives_of_simplified_text():
     # 后 typed in simplified text is read as 後; its alternatives are those of 後
     alts = Jyutping().get_jyutpings('后', script='simplified', n=5)
     assert alts[0] == 'hau6' and 'hau6' in alts
+
+
+def test_words_do_not_undo_the_rules(jyutping):
+    # rime reads 咁 gam3 and 呢 as the particle in these
+    assert jyutping.get_jyutping('呢趟車', ' ') == 'ni1 tong3 ce1'
+    assert jyutping.get_jyutping('咁呢，咁又點', ' ') == 'gam2 ne1 ， gam2 jau6 dim2'
 
 
 def test_corrections_2026_12_07(jyutping):
