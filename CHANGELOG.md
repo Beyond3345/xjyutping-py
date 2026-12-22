@@ -25,6 +25,26 @@ publishes it to PyPI through trusted publishing.
 
 # Part I: Releases
 
+## [Unreleased]
+
+### Added
+
+- `get_initial` and `get_initials` take `lazy` and `script`, as the other
+  methods do.
+
+### Fixed
+
+- A variation selector (U+FE00 to U+FE0F, U+E0100 to U+E01EF) inside a word
+  split it, so 銀 with a selector before 行 read *haang4*.
+- With `script='auto'`, two carriage returns did not separate paragraphs.
+
+### Changed
+
+- `pytest` tests the checkout even if another xjyutping is installed; the
+  tests need pytest 7 or later.
+- The README says that a single character's reading set with `set_jyutping`
+  belongs to the character as typed, and that syllables are not checked.
+
 ## [2.0.1] - 2026-12-09
 
 ### Fixed

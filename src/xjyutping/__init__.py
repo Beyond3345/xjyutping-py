@@ -30,6 +30,12 @@ TONE_MARKS = {
 }
 CONVERTS = ('lower', 'upper', 'capitalize')
 SCRIPTS = ('auto', 'simplified', 'traditional')
+# Characters that show nothing and do not end a run: zero-width spaces and
+# joiners, the byte-order mark and variation selectors.
+_INVISIBLE = frozenset(map(chr, [0x200B, 0x200C, 0x200D, 0x2060, 0xFEFF,
+                                 *range(0xFE00, 0xFE10), *range(0xE0100, 0xE01F0)]))
+# A paragraph break: two line ends (LF, CR or CRLF) with only blanks between.
+_PARAGRAPH = re.compile(r'((?:\r(?!\n)|\r?\n)[ \t]*(?:\r(?!\n)|\r?\n))')
 _INITIAL = re.compile(r'(?:ng|gw|kw|[bpmfdtnlgkhwzcsj])(?=[a-z])')
 # Lazy sounds (懶音): ng5 -> m5, ngo5 -> o5, nei5 -> lei5, gwok3 -> gok3;
 # with lazy='all' also gong2 -> gon2 and gok3 -> got3, after aa, a, o and oe
@@ -159,7 +165,9 @@ class Jyutping:
     def set_jyutping(self, text: str, reading: str) -> None:
         """Give one character a new default reading, or a word (several
         characters, one syllable each) a reading that beats the word list.
-        Whitespace in text is ignored, as \\setjyutping ignores it."""
+        Whitespace in text is ignored, as \\setjyutping ignores it.  A word is
+        found in either script, a character only as typed (只 is not 隻).  The
+        syllables are taken as they are, whether they are Jyutping or not."""
         text = re.sub('[ \t\r\n]', '', text)
         syllables = reading.split()
         if not text or len(syllables) != len(text):
@@ -239,17 +247,19 @@ class Jyutping:
         return self.get_jyutpings(chars, splitter, tone_marks, convert, n=1,
                                   lazy=lazy, script=script)[0]
 
-    def get_initial(self, char: str, full: bool = False) -> str:
+    def get_initial(self, char: str, full: bool = False, lazy=None,
+                    script: Optional[str] = None) -> str:
         """First letter of the reading, upper-cased ('N' for 你).  With
         full=True the whole initial consonant ('NG' for 我, 'GW' for 廣), or
         '' for a syllable without one (屋 uk1, and the syllabic nasals 唔 m4,
         五 ng5).  Anything but a Chinese character is returned unchanged."""
-        return self.get_initials(char, '', full)
+        return self.get_initials(char, '', full, lazy, script)
 
-    def get_initials(self, chars: str, splitter: str = '-', full: bool = False) -> str:
+    def get_initials(self, chars: str, splitter: str = '-', full: bool = False,
+                     lazy=None, script: Optional[str] = None) -> str:
         """get_initial for every character, with readings chosen in context."""
         out = []
-        for c, r in self.annotate(chars):
+        for c, r in self.annotate(chars, lazy=lazy, script=script):
             if r is None:
                 out.append(c)
             elif full:
@@ -287,7 +297,7 @@ class Jyutping:
             return [script == 'simplified'] * len(text)
         whole = self.detect_script(text) or 'traditional'
         out: List[bool] = []
-        for part in re.split(r'(\n[ \t\r]*\n)', text):      # paragraphs, and the blank lines
+        for part in _PARAGRAPH.split(text):      # paragraphs, and the blank lines
             out += [(self.detect_script(part) or whole) == 'simplified'] * len(part)
         return out
 
@@ -307,7 +317,7 @@ class Jyutping:
                 run.append(i)
                 newlines = 0
                 continue
-            if c in '\u200b\u200c\u200d\u2060\ufeff':   # invisible: not a break
+            if c in _INVISIBLE:
                 continue
             if c in ' \t\r\n':      # TeX ends a line at LF, CR or CRLF
                 newlines += c == '\n' or (c == '\r' and text[i + 1:i + 2] != '\n')

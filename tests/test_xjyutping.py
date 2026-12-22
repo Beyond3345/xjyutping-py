@@ -573,6 +573,32 @@ def test_invisible_characters_keep_a_word(jyutping):
     assert jyutping.get_jyutping('銀​行', splitter=' ') == 'ngan4 ​ hong4'
 
 
+@pytest.mark.parametrize('c', ['\ufe00', '\ufe0f', '\U000e0100', '\U000e01ef'])
+def test_variation_selectors_keep_a_word(jyutping, c):
+    assert [r for _, r in jyutping.annotate('銀%s行%s' % (c, c))] == ['ngan4', None, 'hong4', None]
+
+
+@pytest.mark.parametrize('end', ['\n', '\r', '\r\n'])
+def test_paragraphs_of_every_line_end(jyutping, end):
+    def last(breaks):
+        return jyutping.annotate('这个' + breaks + '這個這個，有三只')[-1][1]
+    assert last(end) == last(end + ' ' + end) == 'zi2'
+    text = '這個這個' + '%s' + '这个，有三只'
+    assert jyutping.annotate(text % end)[-1][1] == 'zi2'            # one paragraph
+    assert jyutping.annotate(text % (end + end))[-1][1] == 'zek3'   # two
+
+
+def test_initials_take_lazy_and_script(jyutping):
+    assert jyutping.get_initials('你我', lazy=True) == 'L-O'
+    assert jyutping.get_initial('我', full=True, lazy=True) == ''
+    assert jyutping.get_initials('叶', script='simplified') == 'J'     # 葉 jip6
+    assert jyutping.get_initials('叶', script='traditional') == 'H'    # hip6
+    j = Jyutping(lazy=True)
+    assert j.get_initial('你') == 'L' and j.get_initial('你', lazy=False) == 'N'
+    with pytest.raises(ValueError):
+        jyutping.get_initials('你', script='both')
+
+
 def test_alternatives_of_simplified_text():
     # 后 typed in simplified text is read as 後; its alternatives are those of 後
     alts = Jyutping().get_jyutpings('后', script='simplified', n=5)

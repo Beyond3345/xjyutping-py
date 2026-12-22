@@ -32,7 +32,10 @@ Changelog = "https://github.com/Beyond3345/xjyutping-py/blob/main/CHANGELOG.md"
 "LaTeX package" = "https://github.com/Beyond3345/xjyutping-tex"
 
 [project.optional-dependencies]
-test = ["pytest>=6.2"]
+test = ["pytest>=7"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]      # test this checkout, not an installed xjyutping
 
 [tool.setuptools.packages.find]
 where = ["src"]

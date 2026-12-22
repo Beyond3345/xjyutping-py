@@ -90,8 +90,9 @@ its web and Discord versions. Any other value raises `ValueError`.
 
 `lazy` writes the readings with the lazy sounds (懶音) of everyday speech.
 It is off by default. Set it for an instance, `Jyutping(lazy=True)`, or for
-one call, `get_jyutping(..., lazy=True)` (also `get_jyutpings`, `annotate`
-and `segment`). Readings you set with `set_jyutping` are left as they are.
+one call, `get_jyutping(..., lazy=True)` (also `get_jyutpings`, `annotate`,
+`segment`, `get_initial` and `get_initials`). Readings you set with
+`set_jyutping` are left as they are.
 
 | `lazy` | Changes |
 | --- | --- |
@@ -120,9 +121,9 @@ says which script the text is in, and it takes three values,
 | `'traditional'` | The whole text is traditional. Simplified-only characters such as 们 are still read. |
 
 Set it for an instance, `Jyutping(script='simplified')`, or for one call
-(`get_jyutping`, `get_jyutpings`, `annotate` and `segment`). Any other
-value raises `ValueError`. The method `detect_script` tells what `'auto'`
-sees in a text, `'simplified'`, `'traditional'` or `None`.
+(`get_jyutping`, `get_jyutpings`, `annotate`, `segment` and the methods for
+initials). Any other value raises `ValueError`. The method `detect_script`
+tells what `'auto'` sees in a text, `'simplified'`, `'traditional'` or `None`.
 
 ```pycon
 >>> j.get_jyutping('银行里面有三只猫', ' ')
@@ -179,7 +180,10 @@ character gets a new default reading, while several characters, with one
 syllable each, become a word, which also wins a tie between two ways of
 splitting a run. A syllable count that does not match raises `ValueError`,
 and the settings belong to the `Jyutping` instance. A word you set is
-found in either script, whichever script you typed it in.
+found in either script, whichever script you typed it in, while the reading
+of a single character belongs to that character as typed (a reading set for
+們 does not change 们). The syllables are not checked, so a reading that is not
+Jyutping is returned as you wrote it.
 
 ```pycon
 >>> j.set_jyutping('當我', 'dong3 ngo5')
