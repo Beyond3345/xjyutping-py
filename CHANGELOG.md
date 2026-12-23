@@ -25,7 +25,7 @@ publishes it to PyPI through trusted publishing.
 
 # Part I: Releases
 
-## [Unreleased]
+## [2.1.0] - 2026-12-23
 
 ### Added
 
