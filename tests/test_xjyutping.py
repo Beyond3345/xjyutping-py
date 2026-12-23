@@ -646,6 +646,40 @@ def test_shops_in_hong(jyutping):
         assert jyutping.get_jyutping(text, ' ').endswith(last), text
 
 
+def test_general_and_town_head(jyutping):
+    for text, want in (('海軍上將', 'zoeng3'), ('五虎上將', 'zoeng3'), ('海军中将', 'zoeng3'),
+                       ('歷史上將', 'zoeng1'), ('馬上將', 'zoeng1'), ('過程中將', 'zoeng1'),
+                       ('鎮長', 'zoeng2'), ('镇长', 'zoeng2'), ('坐鎮長江', 'coeng4 gong1')):
+        assert jyutping.get_jyutping(text, ' ').endswith(want), text
+
+
+def test_measure_word_deng2(jyutping):
+    for text, want in (('呢頂帽', 'ni1 deng2 mou2'), ('呢頂轎', 'ni1 deng2 kiu2'),
+                       ('呢顶轿', 'ni1 deng2 kiu2'), ('佢呢頂唔順', 'keoi5 ne1 ding2 m4 seon6')):
+        assert jyutping.get_jyutping(text, ' ') == want
+
+
+def test_trees_and_where(jyutping):
+    for text, last in (('池邊樹', 'syu6'), ('路邊樹', 'syu6'), ('路边树', 'syu6'), ('佢喺邊樹', 'syu3')):
+        assert jyutping.get_jyutping(text, ' ').endswith(last), text
+
+
+def test_and_some_leng4(jyutping):
+    for text in ('三十零歲', '十零個人', '廿零歲', '個零月', '成個零月', '百零萬', '三十零岁'):
+        assert ' leng4 ' in jyutping.get_jyutping(text, ' '), text
+    for text in ('零歲到兩歲', '三百零五'):
+        assert 'ling4' in jyutping.get_jyutping(text, ' '), text
+    assert jyutping.get_jyutping('三十零只', ' ', script='simplified').endswith('leng4 zek3')
+
+
+def test_words_of_other_sources(jyutping):
+    for text, want in (('房門口', 'fong2 mun4 hau2'), ('冚被', 'kam2 pei5'), ('灰心喪志', 'fui1 sam1 song3 zi3'),
+                       ('什錦', 'zaap6 gam2'), ('什锦炒面', 'zaap6 gam2 caau2 min6'), ('撥扇', 'put3 sin3'),
+                       ('橄欖核', 'gaam3 laam2 wat6'), ('揸咪', 'zaa1 mai1'), ('兩疋布', 'loeng5 pat1 bou3'),
+                       ('喺度計數', 'hai2 dou6 gai3 sou3')):
+        assert jyutping.get_jyutping(text, ' ') == want
+
+
 def test_corrections_2026_12_07(jyutping):
     # AA地 'somewhat A': the second A takes tone 2 (unless 1 or 2), 地 is dei2
     for text, want in [('熱熱地', 'jit6 jit2 dei2'), ('涼涼地', 'loeng4 loeng2 dei2'),

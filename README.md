@@ -299,14 +299,16 @@ of xjyutping was judged right in 95.3% of the cases (94.9% in 1.3.0), against
 
 On the [yue-g2p-benchmark](https://github.com/hon9kon9ize/yue-g2p-benchmark)
 of hon9kon9ize, which asks for the reading of one character in each of 2 128
-words and sentences, the package reads 90.8% correctly, with a phoneme error
-rate of 3.0% (default settings, 2026-12-23). The benchmark publishes 90.8% for
+words and sentences, the package read 90.8% correctly, with a phoneme error
+rate of 3.0% (default settings, the development version of 2026-12-23, commit
+cc85935). The benchmark publishes 90.8% for
 ToJyutping, 83.8% for PyCantonese and 91.2% for the neural g2pW-Cantonese. We
 computed the score with our own implementation of its metric, which gives the
 published figures of ToJyutping when the word list of ToJyutping 3.2.0 is
 scored with it. A difference below about one percentage point is within the
 sampling error of a test of this size, and of the 195 characters counted as
-wrong, 31 have an expected reading that is in none of our sources.
+wrong, 31 had an expected reading that is in none of our sources. Some readings
+have been corrected since, and the score has not been measured again.
 
 Part II, Sections 10 and 11 of the LaTeX package's
 [`CHANGELOG.md`](https://github.com/Beyond3345/xjyutping-tex/blob/main/CHANGELOG.md)

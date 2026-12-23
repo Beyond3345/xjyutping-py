@@ -54,6 +54,20 @@ publishes it to PyPI through trusted publishing.
   and in 糧行, which was hong4 (words.hk; 車行 and 藥行 were right before).
   花行, 魚行, 書行 and 水果行 stay haang4: in transcripts of speech 行 after
   these is nearly always "walk".
+- 將 "general" is zoeng3 in 上將 and 中將 after a rank, a measure word or a verb
+  (海軍上將, 五虎上將, 一員上將, 做上將, 陸軍中將), and 鎮長 is zan3 zoeng2
+  (CC-CEDICT readings). 上將 and 中將 themselves are not words of the list,
+  since 歷史上將 and 過程中將 "will, in" are as common, so on their own they
+  are still read zoeng1.
+- 呢頂 "this" (帽, 轎) is ni1, and the measure word 頂 is deng2 before 轎, 草帽,
+  竹帽, 綠帽, 烏紗帽, 皇冠 and 紫金冠. 呢頂唔順, 呢頂住 and 呢頂多 keep ne1 ding2.
+- 樹 is syu6 "tree" in 路邊樹, 池邊樹, 湖邊樹 and 溪邊樹, which were read as
+  邊樹 "where" (syu3).
+- 零 "and some" is leng4 after 十 to 九十 (十零個, 三十零歲) and in 廿零歲,
+  卅零歲, 百零歲, 百零萬 and 個零月, as in 百零蚊 (HKCanCor; it has ling4 in
+  十零度). 零歲 "aged nought" and 三百零五 stay ling4.
+- 房門 fong2 mun4, 冚被 kam2 pei5, 喪志 song3 zi3, 什錦 zaap6 gam2, 撥扇 put3
+  sin3, 欖核 laam2 wat6, 揸咪 zaa1 mai1 and 疋布 pat1 bou3, each from a source.
 
 ### Changed
 
