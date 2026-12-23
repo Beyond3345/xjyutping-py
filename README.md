@@ -2,7 +2,7 @@
 
 [![PyPI](https://img.shields.io/pypi/v/xjyutping)](https://pypi.org/project/xjyutping/)
 
-Version 2.0.1 (2026-12-09). Versions follow
+Version 2.1.0 (2026-12-23). Versions follow
 [Semantic Versioning](https://semver.org), and the history of the project is
 kept in
 [`CHANGELOG.md`](https://github.com/Beyond3345/xjyutping-py/blob/main/CHANGELOG.md).
@@ -63,6 +63,21 @@ The main method is `get_jyutping`, which returns the Jyutping of a text,
 [('銀', 'ngan4'), ('行', 'hong4'), (' ', None), ('A', None), ('T', None), ('M', None)]
 ```
 
+### Command line
+
+`python -m xjyutping` converts the text given to it, or standard input (read
+as UTF-8) when there is none, one line of output for each line,
+
+```console
+$ python -m xjyutping 我哋去銀行
+ngo5 dei6 heoi3 ngan4 hong4
+$ python -m xjyutping --tone-marks none --lazy < lyrics.txt
+```
+
+The options are `--splitter` (a space by default), `--tone-marks`
+(`numbers`, `none`, `fancy` or `discord`), `--lazy` (or `--lazy-all`, for `lazy='all'`) and
+`--script`; `--help` lists them.
+
 ### Tone styles
 
 The `tone_marks` argument works with `get_jyutping`, `get_jyutpings` and
@@ -90,8 +105,9 @@ its web and Discord versions. Any other value raises `ValueError`.
 
 `lazy` writes the readings with the lazy sounds (懶音) of everyday speech.
 It is off by default. Set it for an instance, `Jyutping(lazy=True)`, or for
-one call, `get_jyutping(..., lazy=True)` (also `get_jyutpings`, `annotate`
-and `segment`). Readings you set with `set_jyutping` are left as they are.
+one call, `get_jyutping(..., lazy=True)` (also `get_jyutpings`, `annotate`,
+`segment`, `get_initial` and `get_initials`). Readings you set with
+`set_jyutping` are left as they are.
 
 | `lazy` | Changes |
 | --- | --- |
@@ -120,9 +136,9 @@ says which script the text is in, and it takes three values,
 | `'traditional'` | The whole text is traditional. Simplified-only characters such as 们 are still read. |
 
 Set it for an instance, `Jyutping(script='simplified')`, or for one call
-(`get_jyutping`, `get_jyutpings`, `annotate` and `segment`). Any other
-value raises `ValueError`. The method `detect_script` tells what `'auto'`
-sees in a text, `'simplified'`, `'traditional'` or `None`.
+(`get_jyutping`, `get_jyutpings`, `annotate`, `segment` and the methods for
+initials). Any other value raises `ValueError`. The method `detect_script`
+tells what `'auto'` sees in a text, `'simplified'`, `'traditional'` or `None`.
 
 ```pycon
 >>> j.get_jyutping('银行里面有三只猫', ' ')
@@ -142,7 +158,23 @@ most text, but it is a guess, so these
 characters are read wrongly more often than in traditional text. A short
 text that has only such shared characters, like 我只有三只, gives `'auto'`
 nothing to go on and is read as traditional. Pass `script='simplified'`
-when you know the script.
+when you know the script. The LaTeX package reads such a text in the script
+of the last scope before it that had one, while here every call stands on its
+own.
+
+### Line breaks
+
+A line break inside a paragraph does not end a word, as in LaTeX, so a text
+wrapped in the middle of 銀行 is still read right. In lyrics and lists, where
+the line ends are meant, use `Jyutping(linebreak=True)`, which never looks a
+word up across two lines (the `linebreak` option of the LaTeX package).
+
+```pycon
+>>> [r for _, r in j.annotate('銀\n行路') if r]
+['ngan4', 'hong4', 'lou6']
+>>> [r for _, r in Jyutping(linebreak=True).annotate('銀\n行路') if r]
+['ngan4', 'haang4', 'lou6']
+```
 
 ### Context and your own readings
 
@@ -179,7 +211,10 @@ character gets a new default reading, while several characters, with one
 syllable each, become a word, which also wins a tie between two ways of
 splitting a run. A syllable count that does not match raises `ValueError`,
 and the settings belong to the `Jyutping` instance. A word you set is
-found in either script, whichever script you typed it in.
+found in either script, whichever script you typed it in, while the reading
+of a single character belongs to that character as typed (a reading set for
+們 does not change 们). The syllables are not checked, so a reading that is not
+Jyutping is returned as you wrote it.
 
 ```pycon
 >>> j.set_jyutping('當我', 'dong3 ngo5')
@@ -224,7 +259,7 @@ syllable without one, such as 屋 *uk1* or 唔 *m4*.
 
 | | |
 | --- | --- |
-| `Jyutping(data_dir=None, lazy=False, script='auto')` | Loads the data (from the package unless `data_dir` is given). |
+| `Jyutping(data_dir=None, lazy=False, script='auto', linebreak=False)` | Loads the data (from the package unless `data_dir` is given). |
 | `get_jyutping(chars, splitter='-', tone_marks='numbers', convert='lower')` | Jyutping of a text. |
 | `get_jyutpings(chars, splitter='-', tone_marks='numbers', convert='lower', n=10)` | Combinations of readings. |
 | `annotate(text, tone_marks='numbers')` | `[(char, reading or None), ...]`, one per character. |
@@ -260,7 +295,22 @@ sentence-final particles and interjections, while ToJyutping 3.2.0 reads
 it reads 97.5% (79.0% in 1.2.0, 83.0% for ToJyutping). On fresh sentences of
 SpiCE, MagicHub and WenetSpeech-Yue, where the systems disagree, the reading
 of xjyutping was judged right in 95.3% of the cases (94.9% in 1.3.0), against
-60.7% for ToJyutping. Part II, Sections 10 and 11 of the LaTeX package's
+60.7% for ToJyutping.
+
+On the [yue-g2p-benchmark](https://github.com/hon9kon9ize/yue-g2p-benchmark)
+of hon9kon9ize, which asks for the reading of one character in each of 2 128
+words and sentences, the package read 90.8% correctly, with a phoneme error
+rate of 3.0% (default settings, the development version of 2026-12-23, commit
+cc85935). The benchmark publishes 90.8% for
+ToJyutping, 83.8% for PyCantonese and 91.2% for the neural g2pW-Cantonese. We
+computed the score with our own implementation of its metric, which gives the
+published figures of ToJyutping when the word list of ToJyutping 3.2.0 is
+scored with it. A difference below about one percentage point is within the
+sampling error of a test of this size, and of the 195 characters counted as
+wrong, 31 had an expected reading that is in none of our sources. Some readings
+have been corrected since, and the score has not been measured again.
+
+Part II, Sections 10 and 11 of the LaTeX package's
 [`CHANGELOG.md`](https://github.com/Beyond3345/xjyutping-tex/blob/main/CHANGELOG.md)
 describe the tests.
 

@@ -15,7 +15,7 @@ from itertools import groupby, islice, product
 from pathlib import Path
 from typing import Dict, List, NamedTuple, Optional, Set, Tuple
 
-__version__ = '2.0.1'
+__version__ = '2.1.0'
 __all__ = ['Jyutping', 'Segment', 'TONE_MARKS']
 
 DATA_DIR = Path(__file__).resolve().with_name('data')
@@ -30,6 +30,12 @@ TONE_MARKS = {
 }
 CONVERTS = ('lower', 'upper', 'capitalize')
 SCRIPTS = ('auto', 'simplified', 'traditional')
+# Characters that show nothing and do not end a run: zero-width spaces and
+# joiners, the byte-order mark and variation selectors.
+_INVISIBLE = frozenset(map(chr, [0x200B, 0x200C, 0x200D, 0x2060, 0xFEFF,
+                                 *range(0xFE00, 0xFE10), *range(0xE0100, 0xE01F0)]))
+# A paragraph break: two line ends (LF, CR or CRLF) with only blanks between.
+_PARAGRAPH = re.compile(r'((?:\r(?!\n)|\r?\n)[ \t]*(?:\r(?!\n)|\r?\n))')
 _INITIAL = re.compile(r'(?:ng|gw|kw|[bpmfdtnlgkhwzcsj])(?=[a-z])')
 # Lazy sounds (懶音): ng5 -> m5, ngo5 -> o5, nei5 -> lei5, gwok3 -> gok3;
 # with lazy='all' also gong2 -> gon2 and gok3 -> got3, after aa, a, o and oe
@@ -71,8 +77,9 @@ class Jyutping:
     """
 
     def __init__(self, data_dir: Optional[str] = None, lazy=False,
-                 script: str = 'auto') -> None:
+                 script: str = 'auto', linebreak: bool = False) -> None:
         d = Path(data_dir) if data_dir else DATA_DIR
+        self.linebreak = linebreak      # does a line break end a run?
         self.lazy = self._lazy_level(lazy)
         self.script = self._script(script)
         # char -> (default reading, other readings, polyphone?); a fifth
@@ -110,15 +117,14 @@ class Jyutping:
             self._chars.setdefault(s, self._chars[t])
         self._trad = {row[0] for row in _table(d / 'trad.tsv')}   # 們, 這, 後
         # compatibility ideographs (U+F900...) and Kangxi radicals (⼈) are
-        # read as the characters they stand for, in every mode
+        # taken for the characters they stand for before anything is looked up
+        self._compat: Dict[int, str] = {}
         for lo, hi in ((0x2F00, 0x2FD5), (0xF900, 0xFAD9), (0x2F800, 0x2FA1D)):
             for c in map(chr, range(lo, hi + 1)):
                 t = unicodedata.normalize('NFKC', c)
                 if t != c and t in self._chars:
-                    self._always[c] = self._fold[c] = t
-                    self._chars.setdefault(c, self._chars[t])
-                    if t in self._trad:
-                        self._trad.add(c)
+                    self._compat[ord(c)] = t
+                    self._chars[c] = self._chars[t]
         # simplified mode only: aliases (folded spelling -> readings, cost),
         # looked up before the words, and rules for a character standing
         # alone before (simp_next) or after (simp_prev) others
@@ -159,8 +165,10 @@ class Jyutping:
     def set_jyutping(self, text: str, reading: str) -> None:
         """Give one character a new default reading, or a word (several
         characters, one syllable each) a reading that beats the word list.
-        Whitespace in text is ignored, as \\setjyutping ignores it."""
-        text = re.sub('[ \t\r\n]', '', text)
+        Whitespace in text is ignored, as \\setjyutping ignores it.  A word is
+        found in either script, a character only as typed (只 is not 隻).  The
+        syllables are taken as they are, whether they are Jyutping or not."""
+        text = re.sub('[ \t\r\n]', '', text).translate(self._compat)
         syllables = reading.split()
         if not text or len(syllables) != len(text):
             raise ValueError('%r has %d character(s) but %r has %d syllable(s)'
@@ -186,7 +194,8 @@ class Jyutping:
         """'simplified' if text has more simplified-only characters (们, 这)
         than traditional-only ones (們, 這), 'traditional' if fewer, None if
         as many.  Shared characters such as 后 and 只 count for nothing."""
-        n = sum((c in self._simp_only) - (c in self._trad) for c in text)
+        n = sum((c in self._simp_only) - (c in self._trad)
+                for c in text.translate(self._compat))
         return 'simplified' if n > 0 else 'traditional' if n < 0 else None
 
     def segment(self, text: str, lazy=None, script: Optional[str] = None) -> List[Segment]:
@@ -216,16 +225,19 @@ class Jyutping:
         fmt('')                                  # reject unknown styles early
         readings = self._readings(chars, lazy, script)
         simp = self._modes(chars, self._script(script))
+        plain = chars.translate(self._compat)
         options: List[List[str]] = []
         for han, group in groupby(range(len(chars)), lambda i: readings[i] is not None):
             idx = list(group)
             if not han:     # kept as it is, but not spaces between characters
-                stretch = chars[idx[0]:idx[-1] + 1]
-                if not (stretch.isspace() and 0 < idx[0] and idx[-1] + 1 < len(chars)):
+                stretch = chars[idx[0]:idx[-1] + 1]     # nor what shows nothing
+                shown = ''.join(c for c in stretch if c not in _INVISIBLE)
+                between = 0 < idx[0] and idx[-1] + 1 < len(chars)
+                if shown.strip() or len(stretch) == len(chars) or shown and not between:
                     options.append([stretch])
                 continue
             for i in idx:
-                c = (self._fold if simp[i] else self._always).get(chars[i], chars[i])
+                c = (self._fold if simp[i] else self._always).get(plain[i], plain[i])
                 default, others, _ = self._chars.get(c, (readings[i], [], False))
                 forms = [fmt(r) for r in [readings[i]]
                          + [_lazy(r, lazy) for r in [default] + others]]
@@ -239,17 +251,19 @@ class Jyutping:
         return self.get_jyutpings(chars, splitter, tone_marks, convert, n=1,
                                   lazy=lazy, script=script)[0]
 
-    def get_initial(self, char: str, full: bool = False) -> str:
+    def get_initial(self, char: str, full: bool = False, lazy=None,
+                    script: Optional[str] = None) -> str:
         """First letter of the reading, upper-cased ('N' for 你).  With
         full=True the whole initial consonant ('NG' for 我, 'GW' for 廣), or
         '' for a syllable without one (屋 uk1, and the syllabic nasals 唔 m4,
         五 ng5).  Anything but a Chinese character is returned unchanged."""
-        return self.get_initials(char, '', full)
+        return self.get_initials(char, '', full, lazy, script)
 
-    def get_initials(self, chars: str, splitter: str = '-', full: bool = False) -> str:
+    def get_initials(self, chars: str, splitter: str = '-', full: bool = False,
+                     lazy=None, script: Optional[str] = None) -> str:
         """get_initial for every character, with readings chosen in context."""
         out = []
-        for c, r in self.annotate(chars):
+        for c, r in self.annotate(chars, lazy=lazy, script=script):
             if r is None:
                 out.append(c)
             elif full:
@@ -287,7 +301,7 @@ class Jyutping:
             return [script == 'simplified'] * len(text)
         whole = self.detect_script(text) or 'traditional'
         out: List[bool] = []
-        for part in re.split(r'(\n[ \t\r]*\n)', text):      # paragraphs, and the blank lines
+        for part in _PARAGRAPH.split(text):      # paragraphs, and the blank lines
             out += [(self.detect_script(part) or whole) == 'simplified'] * len(part)
         return out
 
@@ -297,8 +311,9 @@ class Jyutping:
     def _runs(self, text: str) -> List[List[int]]:
         """Positions of the Chinese characters of each run.  Anything else
         ends a run, except spaces and single line breaks between two
-        characters (a blank line does end it).  A character missing from
-        the data that has a set_jyutping reading is a run of its own."""
+        characters (a blank line does end it, and with linebreak any line
+        end does).  A character missing from the data that has a
+        set_jyutping reading is a run of its own."""
         runs: List[List[int]] = []
         run: List[int] = []
         newlines = 0
@@ -307,11 +322,11 @@ class Jyutping:
                 run.append(i)
                 newlines = 0
                 continue
-            if c in '\u200b\u200c\u200d\u2060\ufeff':   # invisible: not a break
+            if c in _INVISIBLE:
                 continue
             if c in ' \t\r\n':      # TeX ends a line at LF, CR or CRLF
                 newlines += c == '\n' or (c == '\r' and text[i + 1:i + 2] != '\n')
-                if newlines < 2:
+                if newlines < (1 if self.linebreak else 2):
                     continue
             if run:
                 runs.append(run)
@@ -332,6 +347,7 @@ class Jyutping:
         to the one it is read as (class a always, class s if simp), and in
         canon, base with the variant shapes folded; in simplified mode the
         aliases and the simplified rules come first."""
+        typed, run = run, run.translate(self._compat)
         fold = self._fold if simp else self._always
         base = ''.join(fold.get(c, c) for c in run)
         n, canon = len(run), self._canon(base)
@@ -374,9 +390,9 @@ class Jyutping:
             text = run[i:j]
             if j - i > 1:
                 readings, _, kind = find(i, j)
-                segments.append(Segment(text, readings.split(), kind))
+                segments.append(Segment(typed[i:j], readings.split(), kind))
             elif text in self._user_chars:
-                segments.append(Segment(text, [self._user_chars[text]], 'u'))
+                segments.append(Segment(typed[i], [self._user_chars[text]], 'u'))
             else:
                 default, _, polyphone = self._chars[base[i]]
                 reading = (simp and self._snext.get(canon[i:i + 3])
@@ -386,7 +402,7 @@ class Jyutping:
                            or simp and i and self._prev.get(canon[i - 1:i + 1]))
                 if not reading:
                     reading = self._finals.get(base[i], default) if j == n else default
-                segments.append(Segment(text, [reading], 'm' if polyphone else 's'))
+                segments.append(Segment(typed[i], [reading], 'm' if polyphone else 's'))
         if lazy:        # the user's readings are left as they are
             segments = [s if s.type == 'u' else
                         s._replace(readings=[_lazy(r, lazy) for r in s.readings])

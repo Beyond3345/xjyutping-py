@@ -1,5 +1,8 @@
 """Tests for xjyutping, following xpinyin's tests where they make sense."""
+import os
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -204,6 +207,15 @@ def test_runs(jyutping):
     assert jyutping.get_jyutping('銀\n行') == 'ngan4-hong4'      # a line break keeps the run
     assert jyutping.get_jyutping('銀\n\n行') == 'ngan4-haang4'   # a blank line ends it
     assert jyutping.get_jyutping('銀，行') == 'ngan4-，-haang4'
+
+
+@pytest.mark.parametrize('end', ['\n', '\r', '\r\n', ' \n '])
+def test_linebreak(jyutping, end):
+    j = Jyutping(linebreak=True)
+    text = '銀' + end + '行路'
+    assert [r for _, r in j.annotate(text) if r] == ['ngan4', 'haang4', 'lou6']
+    assert [r for _, r in jyutping.annotate(text) if r] == ['ngan4', 'hong4', 'lou6']
+    assert j.get_jyutping('銀 行') == 'ngan4-hong4'
 
 
 def test_runs_cr_line_ends(jyutping):
@@ -569,14 +581,103 @@ def test_compatibility_characters(jyutping):
     assert jyutping.get_jyutping('車里', ' ') == jyutping.get_jyutping('車里', ' ')
 
 
-def test_invisible_characters_keep_a_word(jyutping):
-    assert jyutping.get_jyutping('銀​行', splitter=' ') == 'ngan4 ​ hong4'
+def test_compatibility_characters_in_words(jyutping):
+    for typed, plain in (('銀\u2f8f', '銀行'), ('\ufa16肉', '猪肉'), ('公\u2fa5', '公里'),
+                         ('这\u2fa5有三只', '这里有三只')):
+        assert jyutping.get_jyutping(typed) == jyutping.get_jyutping(plain)
+        assert ''.join(s.text for s in jyutping.segment(typed)) == typed
+        assert jyutping.detect_script(typed) == jyutping.detect_script(plain)
+    j = Jyutping()
+    j.set_jyutping('\u2f08', 'jan4')
+    assert j.get_jyutping('人') == j.get_jyutping('\u2f08') == 'jan4'
+
+
+@pytest.mark.parametrize('c', ['\u200b', '\ufe00', '\U000e0100'])
+def test_invisible_characters_keep_a_word(jyutping, c):
+    assert jyutping.get_jyutping('銀' + c + '行' + c) == 'ngan4-hong4'
+    assert jyutping.get_jyutping('銀 ' + c + '行') == 'ngan4-hong4'
+    assert jyutping.get_jyutping('行' + c + ' ') == 'haang4-' + c + ' '     # as a space alone
+    assert jyutping.get_jyutping(c) == c
+    assert jyutping.get_jyutping('❤\ufe0f行') == '❤\ufe0f-haang4'
+
+
+@pytest.mark.parametrize('c', ['\ufe00', '\ufe0f', '\U000e0100', '\U000e01ef'])
+def test_variation_selectors_keep_a_word(jyutping, c):
+    assert [r for _, r in jyutping.annotate('銀%s行%s' % (c, c))] == ['ngan4', None, 'hong4', None]
+
+
+@pytest.mark.parametrize('end', ['\n', '\r', '\r\n'])
+def test_paragraphs_of_every_line_end(jyutping, end):
+    def last(breaks):
+        return jyutping.annotate('这个' + breaks + '這個這個，有三只')[-1][1]
+    assert last(end) == last(end + ' ' + end) == 'zi2'
+    text = '這個這個' + '%s' + '这个，有三只'
+    assert jyutping.annotate(text % end)[-1][1] == 'zi2'            # one paragraph
+    assert jyutping.annotate(text % (end + end))[-1][1] == 'zek3'   # two
+
+
+def test_initials_take_lazy_and_script(jyutping):
+    assert jyutping.get_initials('你我', lazy=True) == 'L-O'
+    assert jyutping.get_initial('我', full=True, lazy=True) == ''
+    assert jyutping.get_initials('叶', script='simplified') == 'J'     # 葉 jip6
+    assert jyutping.get_initials('叶', script='traditional') == 'H'    # hip6
+    j = Jyutping(lazy=True)
+    assert j.get_initial('你') == 'L' and j.get_initial('你', lazy=False) == 'N'
+    with pytest.raises(ValueError):
+        jyutping.get_initials('你', script='both')
 
 
 def test_alternatives_of_simplified_text():
     # 后 typed in simplified text is read as 後; its alternatives are those of 後
     alts = Jyutping().get_jyutpings('后', script='simplified', n=5)
     assert alts[0] == 'hau6' and 'hau6' in alts
+
+
+def test_words_do_not_undo_the_rules(jyutping):
+    # rime reads 咁 gam3 and 呢 as the particle in these
+    assert jyutping.get_jyutping('呢趟車', ' ') == 'ni1 tong3 ce1'
+    assert jyutping.get_jyutping('咁呢，咁又點', ' ') == 'gam2 ne1 ， gam2 jau6 dim2'
+
+
+def test_shops_in_hong(jyutping):
+    for text, last in (('金行', 'hong2'), ('鐘錶行', 'hong2'), ('钟表行', 'hong2'), ('糧行', 'hong2'),
+                       ('五金行業', 'hong4 jip6'), ('地產行情', 'hong4 cing4'), ('不當行為', 'hang4 wai4'),
+                       ('程咬金行入嚟', 'haang4 jap6 lai4'), ('見到呂布行入嚟', 'haang4 jap6 lai4')):
+        assert jyutping.get_jyutping(text, ' ').endswith(last), text
+
+
+def test_general_and_town_head(jyutping):
+    for text, want in (('海軍上將', 'zoeng3'), ('五虎上將', 'zoeng3'), ('海军中将', 'zoeng3'),
+                       ('歷史上將', 'zoeng1'), ('馬上將', 'zoeng1'), ('過程中將', 'zoeng1'),
+                       ('鎮長', 'zoeng2'), ('镇长', 'zoeng2'), ('坐鎮長江', 'coeng4 gong1')):
+        assert jyutping.get_jyutping(text, ' ').endswith(want), text
+
+
+def test_measure_word_deng2(jyutping):
+    for text, want in (('呢頂帽', 'ni1 deng2 mou2'), ('呢頂轎', 'ni1 deng2 kiu2'),
+                       ('呢顶轿', 'ni1 deng2 kiu2'), ('佢呢頂唔順', 'keoi5 ne1 ding2 m4 seon6')):
+        assert jyutping.get_jyutping(text, ' ') == want
+
+
+def test_trees_and_where(jyutping):
+    for text, last in (('池邊樹', 'syu6'), ('路邊樹', 'syu6'), ('路边树', 'syu6'), ('佢喺邊樹', 'syu3')):
+        assert jyutping.get_jyutping(text, ' ').endswith(last), text
+
+
+def test_and_some_leng4(jyutping):
+    for text in ('三十零歲', '十零個人', '廿零歲', '個零月', '成個零月', '百零萬', '三十零岁'):
+        assert ' leng4 ' in jyutping.get_jyutping(text, ' '), text
+    for text in ('零歲到兩歲', '三百零五'):
+        assert 'ling4' in jyutping.get_jyutping(text, ' '), text
+    assert jyutping.get_jyutping('三十零只', ' ', script='simplified').endswith('leng4 zek3')
+
+
+def test_words_of_other_sources(jyutping):
+    for text, want in (('房門口', 'fong2 mun4 hau2'), ('冚被', 'kam2 pei5'), ('灰心喪志', 'fui1 sam1 song3 zi3'),
+                       ('什錦', 'zaap6 gam2'), ('什锦炒面', 'zaap6 gam2 caau2 min6'), ('撥扇', 'put3 sin3'),
+                       ('橄欖核', 'gaam3 laam2 wat6'), ('揸咪', 'zaa1 mai1'), ('兩疋布', 'loeng5 pat1 bou3'),
+                       ('喺度計數', 'hai2 dou6 gai3 sou3')):
+        assert jyutping.get_jyutping(text, ' ') == want
 
 
 def test_corrections_2026_12_07(jyutping):
@@ -590,3 +691,16 @@ def test_corrections_2026_12_07(jyutping):
     assert jyutping.get_jyutping('著西裝打呔', splitter=' ').startswith('zoek3')
     assert jyutping.get_jyutping('上晒堂', splitter=' ').startswith('soeng5')
     assert jyutping.get_jyutping('樂而忘返', splitter=' ').endswith('faan2')
+
+
+def test_command_line():
+    def run(*args, stdin=''):
+        env = dict(os.environ, PYTHONPATH=str(DATA_DIR.parents[1]))
+        out = subprocess.run([sys.executable, '-m', 'xjyutping', *args], env=env,
+                             input=stdin.encode(), stdout=subprocess.PIPE, check=True)
+        return out.stdout.decode().splitlines()
+
+    assert run('銀行', '行路') == ['ngan4 hong4 haang4 lou6']
+    assert run('--tone-marks', 'none', '--splitter', '-', '--lazy', '我') == ['o']
+    # a line per line; 里 is read in the script of its paragraph
+    assert run(stdin='\ufeff这里\r\n里\n') == ['ze2 leoi5', 'leoi5']

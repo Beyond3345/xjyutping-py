@@ -25,6 +25,59 @@ publishes it to PyPI through trusted publishing.
 
 # Part I: Releases
 
+## [2.1.0] - 2026-12-23
+
+### Added
+
+- `get_initial` and `get_initials` take `lazy` and `script`, as the other
+  methods do.
+- A command line, `python -m xjyutping`, which converts its arguments or
+  standard input, line by line.
+- `Jyutping(linebreak=True)`, for lyrics and lists: a line break ends a run,
+  so no word is looked up across two lines.
+- A `py.typed` marker, so type checkers use the annotations of the package.
+
+### Fixed
+
+- A variation selector (U+FE00 to U+FE0F, U+E0100 to U+E01EF) inside a word
+  split it, so 銀 with a selector before 行 read *haang4*.
+- With `script='auto'`, two carriage returns did not separate paragraphs.
+- `get_jyutping` and `get_jyutpings` gave an invisible character (a zero-width
+  space, a variation selector) between or after Chinese characters a piece of
+  its own, which showed as a double splitter. `annotate` still lists it.
+- Kangxi radicals (U+2F08 for 人) and compatibility ideographs that stand for a
+  simplified character missed its words and rules: in simplified text U+2FA5
+  for 里 read *lei5* instead of leoi5.
+- 呢趟 "this trip" is ni1 tong3, and 咁呢 and 咁又 are gam2 ne1 and gam2 jau6.
+- 行 "shop, firm" is hong2 in 金行, 錶行, 手錶行, 鐘錶行, 米行, 布行, 五金行,
+  地產行, 電器行, 樂器行, 唱片行, 典當行 and 中資行, which were read haang4,
+  and in 糧行, which was hong4 (words.hk; 車行 and 藥行 were right before).
+  花行, 魚行, 書行 and 水果行 stay haang4: in transcripts of speech 行 after
+  these is nearly always "walk".
+- 將 "general" is zoeng3 in 上將 and 中將 after a rank, a measure word or a verb
+  (海軍上將, 五虎上將, 一員上將, 做上將, 陸軍中將), and 鎮長 is zan3 zoeng2
+  (CC-CEDICT readings). 上將 and 中將 themselves are not words of the list,
+  since 歷史上將 and 過程中將 "will, in" are as common, so on their own they
+  are still read zoeng1.
+- 呢頂 "this" (帽, 轎) is ni1, and the measure word 頂 is deng2 before 轎, 草帽,
+  竹帽, 綠帽, 烏紗帽, 皇冠 and 紫金冠. 呢頂唔順, 呢頂住 and 呢頂多 keep ne1 ding2.
+- 樹 is syu6 "tree" in 路邊樹, 池邊樹, 湖邊樹 and 溪邊樹, which were read as
+  邊樹 "where" (syu3).
+- 零 "and some" is leng4 after 十 to 九十 (十零個, 三十零歲) and in 廿零歲,
+  卅零歲, 百零歲, 百零萬 and 個零月, as in 百零蚊 (HKCanCor; it has ling4 in
+  十零度). 零歲 "aged nought" and 三百零五 stay ling4.
+- 房門 fong2 mun4, 冚被 kam2 pei5, 喪志 song3 zi3, 什錦 zaap6 gam2, 撥扇 put3
+  sin3, 欖核 laam2 wat6, 揸咪 zaa1 mai1 and 疋布 pat1 bou3, each from a source.
+
+### Changed
+
+- The tests run on Python 3.8, the oldest version supported, as well as on
+  the newest before a release is published.
+- `pytest` tests the checkout even if another xjyutping is installed; the
+  tests need pytest 7 or later.
+- The README says that a single character's reading set with `set_jyutping`
+  belongs to the character as typed, and that syllables are not checked.
+
 ## [2.0.1] - 2026-12-09
 
 ### Fixed
