@@ -25,6 +25,35 @@ publishes it to PyPI through trusted publishing.
 
 # Part I: Releases
 
+## [Unreleased]
+
+### Added
+
+- A character standing alone can now take its reading from the one or two
+  characters before it, or from the start of the run, and not only from those
+  after it. The rules are in the new
+  file `data/prev.tsv`. Rules by the characters after it come first. So 到 is
+  dou2 "manage to" in 買到 and 諗到 but dou3 in 嚟到, 咁 is gam2 after an
+  adverb (慢慢咁) and at the start of a sentence, and 只 is zek3 after a
+  number.
+- words.hk (粵典) is a source of the build. It adds 394 words.
+
+### Changed
+
+- About 960 rules by the characters after a character (368 before) and 380 by
+  those before it, for 咁, 到, 上, 下, 為, 當, 請, 成, 使, 吓, 只, 着 and other
+  characters. They were written from the errors in fresh transcripts and in
+  the tuning half of HKCanCor. On 1 360 characters with more than one
+  reading, drawn at random and kept sealed, the errors fell from 39 to 27. On
+  the held-out half of HKCanCor they fell from 1 318 to 1 143 of 72 250
+  characters, leaving out particles the corpus spells by convention.
+- 只 for 隻 is zek3 in traditional text too (三只貓); 只 "only" stays zi2.
+- The classifier 位 is wai2 (兩位), as in all of HKCanCor. The judges of the
+  test sentences were split between wai2 and wai6.
+- About 250 readings of words, after comparing the list with words.hk, such as
+  寧願 jyun2, 打聽 ting3 and 軍隊 deoi2, and older shapes of characters (眞, 敎,
+  靑) that now find the words spelt with the usual ones.
+
 ## [2.1.0] - 2026-12-23
 
 ### Added

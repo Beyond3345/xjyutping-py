@@ -41,6 +41,8 @@ they adapt share-alike material. They are built from:
     Infrastructure Development Workgroup (CanCLID),
     https://github.com/CanCLID/ToJyutping, BSD 2-Clause License (the notice
     is reproduced below);
+  * the word list of words.hk (粵典), https://words.hk/faiman/analysis/, by its
+    editors and contributors, public domain;
   * OpenCC HKVariants.txt and TWVariants.txt, and its simplified and
     traditional character and phrase tables (STCharacters, STPhrases,
     TSCharacters, TSPhrases), Apache License 2.0;
