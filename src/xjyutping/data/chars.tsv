@@ -1507,7 +1507,7 @@
 㧿	cung1		0	205
 㨀	bing2		0	205
 㨁	zi6		0	205
-㨂	dung2		0	205
+㨂	gaan2	dung2	1	88
 㨃	deoi2		0	205
 㨄	zau1		0	205
 㨅	neoi6		0	205
@@ -6508,7 +6508,7 @@
 么	jiu1	maa1 mo1	0	153
 之	zi1		0	75
 乍	zaa3	zaa6	0	139
-乎	fu4	fu1 wu4	0	108
+乎	fu4	fu1 wu4	0	109
 乏	fat6		0	132
 乑	jam4		0	148
 乒	bing1	ping1	0	135
@@ -6584,7 +6584,7 @@
 亢	kong3	gong1	0	132
 亣	daai6		0	144
 交	gaau1		0	87
-亥	hoi6		0	128
+亥	hoi6		0	129
 亦	jik6		0	71
 亨	hang1	paang1	0	122
 亪	bin3		0	148
@@ -6725,7 +6725,7 @@
 佊	bei2		0	146
 佋	siu6		0	148
 佌	ci2		0	144
-位	wai6	wai2	0	76
+位	wai2	wai6	1	76
 低	dai1		0	82
 住	zyu6		0	58
 佐	zo3	zo2	0	116
@@ -6861,7 +6861,7 @@
 俞	jyu4	jyu6 syu3	0	125
 俟	zi6	kei4	0	137
 俠	hap6	haap6	0	100
-信	seon3		0	79
+信	seon3		0	80
 俢	sau1		0	145
 俤	dai6		0	146
 俥	ce1		0	145
@@ -6928,7 +6928,7 @@
 倨	geoi3		0	160
 倩	sin6	cing3 sin3	0	117
 倪	ngai6	ngai4	1	132
-倫	leon4		0	102
+倫	leon4		0	103
 倬	coek3	zoek3	1	142
 倭	wo1	wai1 wo2 wai2	0	133
 倮	lo2		0	142
@@ -6999,7 +6999,7 @@
 偲	caai1	si1 soi1	1	142
 偳	dyun1	zeoi3	1	148
 側	zak1		0	108
-偵	zing1		0	132
+偵	zing1		0	133
 偶	ngau5		0	126
 偷	tau1		0	97
 偸	tau1		0	142
@@ -7180,7 +7180,7 @@
 儯	tang4		0	149
 儰	wai5		0	144
 儱	lung5		0	144
-儲	cou5	cyu5 cyu1 cyu4	1	107
+儲	cou5	cyu5 cyu1 cyu4	1	108
 儳	caam3	caam4 zaam6	1	147
 儴	joeng4	soeng1	1	144
 儵	suk1		0	144
@@ -7259,14 +7259,14 @@
 冏	gwing2		0	142
 冐	mak6	mou6	1	146
 冑	zau6		0	141
-冒	mou6		0	113
+冒	mou6		0	114
 冓	gau3	kau3	1	147
 冔	heoi2		0	149
 冕	min5		0	134
 冖	mik6		0	145
 冗	jung2	jung5	1	149
 冘	jam4	jau4	1	145
-冚	ham6	kam2	1	101
+冚	kam2	ham6	1	101
 冝	ji4		0	148
 冞	mei4		0	145
 冟	sik1		0	148
@@ -7280,7 +7280,7 @@
 冧	lam3	lam1	0	111
 冨	fu3		0	141
 冩	se2		0	142
-冪	mik6		0	135
+冪	mik6		0	136
 冫	bing1		0	144
 冬	dung1		0	112
 冭	taai3		0	141
@@ -7323,7 +7323,7 @@
 凘	si1		0	145
 凙	dok6		0	205
 凚	gam6		0	148
-凜	lam5		0	128
+凜	lam5		0	129
 凝	jing4	king4	0	88
 凞	hei1		0	146
 凟	duk6		0	150
@@ -7440,7 +7440,7 @@
 剤	zai1		0	143
 剦	jim2		0	205
 剨	waak6		0	148
-剩	sing6	zing6	1	98
+剩	zing6	sing6	1	98
 剪	zin2		0	92
 剫	dok6		0	146
 剬	tyun4	zai3	1	149
@@ -7624,7 +7624,7 @@
 匫	fat1		0	149
 匬	jyu6		0	147
 匭	gwai2		0	141
-匯	wui6		0	123
+匯	wui6		0	121
 匰	daan1		0	145
 匱	gwai6		0	141
 匲	lim4		0	150
@@ -7638,13 +7638,13 @@
 匼	am3	hap1 o1	1	144
 匽	jin2		0	147
 匾	bin2		0	133
-匿	nik1	lik1 tik1 nik6	0	111
+匿	nei1	nik1 lik1 tik1 nik6	1	111
 區	keoi1	au1	0	94
 十	sap6		0	66
 卂	seon3		0	147
 千	cin1		0	84
 卄	jaa6	je6	1	162
-卅	saa1		0	121
+卅	saa1		0	122
 卆	zeot1		0	144
 升	sing1		0	94
 午	ng5		0	116
@@ -7658,7 +7658,7 @@
 卒	zeot1	cyut3	0	109
 卓	coek3		0	103
 協	hip3	hip6	0	113
-南	naam4		0	87
+南	naam4		0	88
 単	daan1		0	141
 卙	zap1		0	146
 博	bok3		0	101
@@ -7780,7 +7780,7 @@
 叩	kau3		0	118
 只	zi2		0	69
 叫	giu3		0	68
-召	ziu6	siu6 ziu1	0	112
+召	ziu6	siu6 ziu1	0	113
 叭	baa1		0	130
 叮	ding1		0	103
 可	ho2	hak1	0	81
@@ -7970,7 +7970,7 @@
 咼	gwo1	waa1 kwaa1 wo4	1	142
 咽	jin1	jin3 jit3	1	137
 咾	lou5		0	142
-咿	ji1		0	128
+咿	ji1		0	129
 哀	oi1		0	122
 品	ban2		0	100
 哂	can2		0	86
@@ -8244,7 +8244,7 @@
 嗪	ceon4		0	139
 嗬	ho2	ho4	1	117
 嗭	zik6		0	205
-嗮	saai3		0	205
+嗮	saai3		0	84
 嗯	m6	ng6 ng2 ng5 ng4	1	72
 嗰	go2		0	65
 嗱	naa4		0	77
@@ -8295,7 +8295,7 @@
 嘠	gaa4	gaat3	1	205
 嘡	tong1		0	205
 嘢	je5		0	61
-嘣	bang1		0	116
+嘣	bang1		0	117
 嘥	saai1		0	110
 嘦	ziu3		0	145
 嘧	mat6		0	142
@@ -8721,7 +8721,7 @@
 埯	am2	ngam2	1	205
 埰	coi2	coi3	1	142
 埱	cuk1	tau3	1	147
-埲	bong6	bung6 pung1	1	123
+埲	bung6	bong6 pung1	1	123
 埳	ham2	ham3	1	148
 埴	zik6		0	160
 埵	do2	do3	1	142
@@ -8808,7 +8808,7 @@
 塉	zik6		0	149
 塊	faai3		0	85
 塋	jing4		0	142
-塌	taap3	dap1	0	125
+塌	taap3	dap1	0	126
 塍	sing4		0	141
 塎	jung5		0	151
 塏	hoi2		0	144
@@ -8889,7 +8889,7 @@
 墛	wai3		0	205
 墜	zeoi6		0	127
 墝	haau1		0	146
-增	zang1		0	107
+增	zang1		0	108
 墟	heoi1		0	125
 墠	sin6		0	144
 墡	sin6		0	147
@@ -8928,7 +8928,7 @@
 壂	din6		0	147
 壃	goeng1		0	148
 壄	je5		0	147
-壅	jung1	jung2 ung1	1	141
+壅	ung1	jung1 jung2	1	141
 壆	bok3		0	160
 壇	taan4		0	115
 壈	lam5		0	189
@@ -9649,7 +9649,7 @@
 寉	hok6		0	150
 寊	zing1		0	146
 寋	gin6		0	151
-富	fu3		0	101
+富	fu3		0	102
 寍	ning4	ning6	1	148
 寎	bing2		0	144
 寏	jyun4		0	150
@@ -9762,7 +9762,7 @@
 屈	wat1	gwat6	0	107
 屋	uk1		0	85
 屌	diu2		0	83
-屍	si1		0	102
+屍	si1		0	103
 屎	si2		0	98
 屏	ping4	bing2	0	123
 屐	kek6		0	160
@@ -9904,7 +9904,7 @@
 峬	bou1		0	149
 峭	ciu3		0	136
 峮	kwan1		0	148
-峯	fung1		0	96
+峯	fung1		0	97
 峰	fung1		0	116
 峱	naau4	nau4 nou4	1	149
 峲	lei5		0	147
@@ -9918,7 +9918,7 @@
 峺	gang2		0	149
 峻	zeon3		0	112
 峼	kuk1		0	150
-峽	hap6	haap6	0	129
+峽	hap6	haap6	0	130
 峾	ngan4		0	152
 峿	jyu5	ng4	1	147
 崀	long4	long6 long5	1	147
@@ -10100,7 +10100,7 @@
 嶷	jik6	ji4	0	142
 嶸	wing4	jing4 wang4	0	140
 嶹	dou2		0	152
-嶺	ling5	leng5	0	106
+嶺	ling5	leng5	0	107
 嶻	zit3		0	149
 嶼	zeoi6	jyu5 jyu4	0	132
 嶽	ngok6		0	100
@@ -10275,7 +10275,7 @@
 幷	bing6		0	155
 幸	hang6		0	118
 幹	gon3		0	98
-幺	jiu1		0	123
+幺	jiu1		0	124
 幻	waan6		0	117
 幼	jau3		0	109
 幽	jau1		0	108
@@ -10386,7 +10386,7 @@
 廰	teng1		0	145
 廱	jung1		0	198
 廲	lai4	lai6	1	147
-廳	teng1		0	101
+廳	teng1		0	102
 廴	jan5		0	140
 廵	ceon4		0	148
 延	jin4		0	106
@@ -10766,7 +10766,7 @@
 悗	mun4	mun5	1	144
 悘	ji1		0	146
 悙	hang1		0	147
-悚	sung2		0	135
+悚	sung2		0	136
 悛	cyun1	syun1	1	144
 悜	cing2		0	146
 悝	fui1	lei5	1	143
@@ -10804,7 +10804,7 @@
 惂	ham2		0	147
 惃	gwan2		0	147
 惄	nik6		0	147
-情	cing4		0	91
+情	cing4		0	92
 惆	cau4		0	142
 惇	deon1		0	125
 惈	gwo2		0	144
@@ -10895,7 +10895,7 @@
 愨	kok3		0	143
 愩	gung1	gung3 hung2	1	146
 愪	wan4		0	144
-愫	sou3		0	137
+愫	sou3		0	138
 愬	saak3	sou3	1	143
 愭	kei4		0	144
 愮	jiu4		0	144
@@ -11159,7 +11159,7 @@
 戼	maau5		0	149
 戽	fu3		0	145
 戾	leoi6	lit6 lai2 lai6	0	140
-房	fong4	fong2 pong4	0	83
+房	fong2	fong4 pong4	1	83
 所	so2		0	79
 扁	bin2	pin1	0	109
 扂	dim3	dim6 tim5	1	144
@@ -11283,7 +11283,7 @@
 拆	caak3		0	97
 拇	mou5		0	132
 拈	nim1	nin2 nim4	0	134
-拉	laai1	laa1	0	82
+拉	laai1	laa1	0	83
 拊	fu2	fu1	0	142
 拋	paau1		0	107
 拌	bun6	pun3 pun1	0	133
@@ -11472,8 +11472,8 @@
 掝	kwik1	waak6	1	148
 掞	jim5	sim3	1	146
 掟	deng3	deng6	1	105
-掠	loek6		0	123
-採	coi2		0	111
+掠	loek6		0	124
+採	coi2		0	112
 探	taam3		0	99
 掣	zai3		0	107
 掤	bing1		0	144
@@ -11574,7 +11574,7 @@
 搐	caau1	cuk1	1	145
 搑	jung4		0	152
 搒	bong2	pong3 paang4 bong3 pang4	1	146
-搓	co1		0	111
+搓	caai1	co1	1	111
 搔	sou1		0	135
 搕	ap1	hap6 hap1	1	148
 搖	jiu4		0	102
@@ -11654,7 +11654,7 @@
 摦	waa6		0	149
 摧	ceoi1	ceoi4	0	136
 摨	zi6		0	149
-摩	mo1	mo4	1	107
+摩	mo1	mo4	1	108
 摪	zoeng1		0	146
 摫	kwai1		0	149
 摬	jing2		0	148
@@ -11679,7 +11679,7 @@
 摿	jiu4		0	149
 撀	gau3		0	150
 撁	hin1		0	144
-撂	liu1	loek6	0	139
+撂	liu1	loek6	0	140
 撃	gik1		0	142
 撅	kyut3	gwat6 gwai3 zyut6	0	146
 撆	pit3		0	150
@@ -11720,7 +11720,7 @@
 撪	ban6		0	150
 撫	fu2		0	123
 撬	giu6	hiu3	0	124
-播	bo3		0	94
+播	bo3		0	95
 撮	cyut3	caai2	0	141
 撯	zoek3		0	146
 撰	zaan3	zaan6	0	153
@@ -11884,7 +11884,7 @@
 敖	ngou4	ngou6	0	126
 敗	baai6		0	103
 敘	zeoi6		0	126
-教	gaau3	gaau1	0	81
+教	gaau3	gaau1	0	82
 敚	dyut6		0	138
 敜	nip6		0	148
 敝	bai6		0	139
@@ -11961,7 +11961,7 @@
 斨	coeng1		0	148
 斪	keoi4		0	150
 斫	zoek3		0	141
-斬	zaam2		0	92
+斬	zaam2		0	93
 斮	doek3	zoek3	1	147
 斯	si1		0	90
 新	san1		0	77
@@ -12041,7 +12041,7 @@
 旿	ng5		0	147
 昀	wan4		0	139
 昁	bui3		0	150
-昂	ngong4	ngong5	0	116
+昂	ngong4	ngong5	0	117
 昃	zak1		0	142
 昄	baan2	baan6	1	146
 昅	gip3		0	149
@@ -12054,7 +12054,7 @@
 昌	coeng1		0	106
 昍	hyun1		0	146
 明	ming4		0	80
-昏	fan1		0	115
+昏	fan1		0	116
 昐	fan1		0	145
 昑	jam2		0	147
 昒	fat1		0	149
@@ -12156,7 +12156,7 @@
 晻	am2	jim2 am3	1	146
 晼	jyun2	wun2	1	147
 晽	lam4		0	145
-晾	long6		0	119
+晾	long3	long6	1	119
 晿	coeng1		0	144
 暀	wong5	wong6	1	143
 暁	hiu2		0	143
@@ -12336,7 +12336,7 @@
 朲	jan4		0	140
 朳	baat3	paa4	1	147
 朴	pok3	po1 piu4	0	137
-朵	do2	doe2	1	106
+朵	do2	doe2	1	107
 朶	do2		0	142
 朷	dou1		0	148
 朸	lak6	lik6	1	145
@@ -12374,7 +12374,7 @@
 杜	dou6		0	105
 杝	ci2	ji4 zi2 lei4 to4	1	149
 杞	gei2	hei2	0	106
-束	cuk1		0	118
+束	cuk1		0	119
 杠	gong1	gong3	1	138
 杢	gong3		0	150
 杣	min4		0	147
@@ -12475,7 +12475,7 @@
 柏	paak3	baak3	0	102
 某	mau5		0	90
 柑	gam1	kim4	0	132
-柒	cat1		0	110
+柒	cat6	cat1	1	110
 染	jim5		0	115
 柔	jau4		0	110
 柕	mau6		0	147
@@ -12509,7 +12509,7 @@
 柲	bei3		0	147
 柳	lau5		0	102
 柴	caai4	zaai6	0	101
-柵	caak3	saan1 zaap3	0	137
+柵	caak3	saan1 zaap3	0	138
 柶	sei3	si3	1	147
 柷	cuk1	zuk1	1	144
 柸	pui1		0	144
@@ -12518,7 +12518,7 @@
 査	caa4	zaa1	1	160
 柼	jiu2		0	152
 柾	gau6		0	147
-柿	ci2	ci5	0	136
+柿	ci2	ci5	0	137
 栁	lau5		0	145
 栂	mui4		0	149
 栃	lai6		0	145
@@ -12706,7 +12706,7 @@
 棕	zung1		0	142
 棖	caang4		0	142
 棗	zou2		0	125
-棘	gik1	kik1	0	132
+棘	kik1	gik1	1	132
 棙	lai6	lit6	1	149
 棚	paang4		0	112
 棛	juk6		0	152
@@ -12982,7 +12982,7 @@
 槼	kwai1		0	146
 槽	cou4		0	124
 槾	maan4	maan6	1	148
-槿	gan2		0	138
+槿	gan2		0	139
 樀	dik1		0	148
 樁	zong1		0	123
 樂	lok6	ngok6 ngaau6	1	94
@@ -13159,7 +13159,7 @@
 檵	gai3		0	145
 檶	him1		0	150
 檷	lai5	nai5 nei5	1	191
-檸	ning4	ling4	0	142
+檸	ning4	ling4	0	143
 檹	ji1		0	151
 檺	gou2		0	144
 檻	haam5	laam6 kaam5	1	138
@@ -13682,7 +13682,7 @@
 泥	nai4		0	103
 泦	guk1		0	145
 泧	jyut6	kut3 wut6	1	149
-注	zyu3		0	119
+注	zyu3		0	120
 泩	sang1		0	141
 泫	jyun5		0	142
 泬	hyut3	kyut3 jyut6	1	147
@@ -13890,7 +13890,7 @@
 淞	sung1		0	138
 淟	tin2		0	149
 淠	pei3	pui3	1	142
-淡	daam6	taam5	1	101
+淡	daam6	taam5	1	102
 淢	gwik1	wik6 kwik1	1	148
 淣	ngaai4	ngai4	1	146
 淤	jyu1	jyu2 jyu3	0	132
@@ -13908,7 +13908,7 @@
 淰	naam5	nam6 nam4 sam2 nim2	0	143
 深	sam1		0	90
 淲	piu4		0	147
-淳	seon4		0	131
+淳	seon4		0	132
 淴	fat1		0	147
 淵	jyun1		0	107
 淶	loi4		0	140
@@ -14101,7 +14101,7 @@
 滁	cyu4	ceoi4	0	141
 滂	pong4	pong1	0	160
 滃	jung1	jung2	1	143
-滄	cong1		0	124
+滄	cong1		0	125
 滅	mit6		0	106
 滆	gaak3		0	143
 滇	tin4	din1	0	135
@@ -14174,7 +14174,7 @@
 漗	cung1		0	153
 漘	seon4		0	148
 漙	tyun4		0	147
-漚	au1	au3	1	149
+漚	au3	au1	1	149
 漛	tang4		0	151
 漜	je5		0	150
 漝	zaap6		0	147
@@ -14210,7 +14210,7 @@
 漻	lau4	liu4	1	145
 漼	ceoi1	ceoi2	1	146
 漽	tai4		0	152
-漾	joeng6		0	140
+漾	joeng6		0	141
 漿	zoeng1		0	119
 潀	cung4	zung1	1	142
 潁	wing6		0	142
@@ -14270,7 +14270,7 @@
 潽	pou1	pou2	1	146
 潾	leon4		0	146
 潿	wai4		0	141
-澀	gip3	sik1 sap1 saap3	0	130
+澀	gip3	sik1 sap1 saap3	0	131
 澁	saap3		0	148
 澂	cing4		0	178
 澃	gwing3		0	147
@@ -14833,10 +14833,10 @@
 燏	jyut6	wat6 leot6	1	146
 燐	leon4		0	144
 燑	tung4		0	147
-燒	siu1		0	93
+燒	siu1		0	94
 燓	fan4		0	149
 燔	faan4		0	143
-燕	jin3	jin1	0	93
+燕	jin3	jin1	0	94
 燖	cam4		0	150
 燗	laan6		0	148
 燘	fui2	mui5	1	150
@@ -14948,7 +14948,7 @@
 牄	coeng1		0	149
 牅	jung4		0	147
 牆	coeng4		0	95
-片	pin3	pin2	0	91
+片	pin2	pin3	1	91
 版	baan2		0	99
 牉	pun3		0	148
 牊	ciu4		0	147
@@ -14965,7 +14965,7 @@
 牖	jau5		0	142
 牗	jau5		0	146
 牘	duk6		0	141
-牙	ngaa4		0	92
+牙	ngaa4		0	93
 牚	caang1	caang3	1	153
 牛	ngau4		0	92
 牝	pan5	fan5	0	142
@@ -15447,8 +15447,8 @@
 瑦	wu2		0	146
 瑧	zeon1		0	145
 瑨	zeon3		0	144
-瑩	jing4		0	113
-瑪	maa5		0	116
+瑩	jing4		0	114
+瑪	maa5		0	117
 瑫	tou1		0	148
 瑬	lau4		0	145
 瑭	tong4		0	142
@@ -15647,7 +15647,7 @@
 甽	hyun2	zan3	1	145
 甾	zi1	zoi1	1	140
 甿	man4	mang4 mong4	1	147
-畀	bei2	bei3	0	69
+畀	bei2	bei3	0	60
 畁	bei2		0	147
 畂	mau5		0	148
 畃	seon4		0	151
@@ -15846,7 +15846,7 @@
 瘜	sik1		0	146
 瘝	gwaan1		0	146
 瘞	ai3	ji3	1	143
-瘟	wan1		0	129
+瘟	wan1		0	130
 瘠	zek3	zik3 zik6	0	143
 瘡	cong1		0	127
 瘢	baan1	pun4	0	142
@@ -15908,7 +15908,7 @@
 癟	bit6		0	137
 癠	cai4	zik3 zai6	1	148
 癡	ci1		0	98
-癢	joeng5		0	123
+癢	joeng5		0	124
 癤	zit3		0	142
 癥	zing1	zing3	0	140
 癦	mak2	mak6	1	205
@@ -16226,7 +16226,7 @@
 瞰	ham3	ham6	1	155
 瞱	jip6		0	148
 瞲	hyut3	jyut6 leot6 wat6	1	149
-瞳	tung4		0	133
+瞳	tung4		0	134
 瞴	mei4	mou4 mou5	1	145
 瞵	leon4		0	146
 瞶	gwai3	kui2	1	147
@@ -16367,7 +16367,7 @@
 硌	gok3	lok6 lok3	1	141
 硍	haan6		0	148
 硎	jing4		0	141
-硏	gaan2	jin4 jin6 ngaan4 gin2	1	145
+硏	jin4	jin6 ngaan4 gin2 gaan2	1	145
 硐	dung6		0	141
 硑	ping1		0	148
 硒	sai1		0	138
@@ -16603,7 +16603,7 @@
 祄	haai6		0	147
 祅	jiu1	jiu2	1	144
 祆	hin1		0	144
-祇	kei4	zi2	0	125
+祇	zi2	kei4	1	125
 祈	kei4		0	131
 祉	ci2	zi2	1	148
 祊	bang1	paang1	1	145
@@ -16822,7 +16822,7 @@
 種	zung2	zung3	1	75
 稯	zung1		0	150
 稰	seoi1	seoi2	1	148
-稱	cing1	cing3	1	103
+稱	cing1	cing3	1	104
 稲	dou6		0	143
 稴	jim4		0	150
 稵	zi1		0	146
@@ -16850,7 +16850,7 @@
 穋	luk6		0	148
 穌	sou1		0	141
 積	zik1		0	113
-穎	wing6		0	111
+穎	wing6		0	112
 穏	wan2		0	143
 穐	cau1		0	149
 穒	niu5		0	205
@@ -16934,7 +16934,7 @@
 窪	waa1		0	135
 窫	jaak3	zaat3	1	146
 窬	jyu4	jyu6	1	142
-窮	kung4		0	100
+窮	kung4		0	101
 窯	jiu4		0	126
 窰	jiu4		0	146
 窱	tiu5		0	150
@@ -17022,7 +17022,7 @@
 笌	ngaa4		0	145
 笍	zeoi3		0	149
 笎	jyun4		0	148
-笏	fat1		0	141
+笏	wat1	fat1	1	141
 笐	hong4		0	149
 笑	siu3		0	74
 笒	gam6	sam4 ham4	1	145
@@ -17159,7 +17159,7 @@
 箤	ceoi3		0	147
 箥	bai1		0	146
 箬	joek6		0	141
-箭	zin3		0	100
+箭	zin3		0	101
 箮	hyun1		0	144
 箯	bin1		0	147
 箰	seon2		0	144
@@ -18384,7 +18384,7 @@
 腊	laap6	sik1	1	141
 腋	jik6	jat6	0	138
 腌	jim1	jip3	0	139
-腍	jam6	nam5 nam4	1	153
+腍	nam4	nam5 jam6	1	153
 腎	san6	san5	0	118
 腏	zyut3		0	148
 腐	fu6		0	127
@@ -18413,7 +18413,7 @@
 腨	syun6		0	147
 腩	naam5		0	127
 腪	wan6		0	149
-腫	zung2		0	113
+腫	zung2		0	114
 腬	nau6		0	149
 腮	soi1		0	122
 腯	dat1	dyut1 dat6 teon5	1	147
@@ -18764,7 +18764,7 @@
 苣	geoi6		0	138
 苤	pei2		0	142
 若	joek6		0	85
-苦	fu2		0	95
+苦	fu2		0	96
 苧	cyu5		0	141
 苨	nai5	nei5	1	145
 苩	baak6		0	143
@@ -19086,7 +19086,7 @@
 葔	hau4		0	143
 葕	jin4		0	149
 葖	dat6		0	145
-著	zyu3	zoek6 zoek3	1	75
+著	zoek3	zyu3 zoek6	1	75
 葘	zi1	zoi1	1	149
 葙	soeng1		0	141
 葚	sam4	sam6 zam1	1	142
@@ -19192,7 +19192,7 @@
 蓃	sau1		0	149
 蓄	cuk1		0	134
 蓅	lau4		0	141
-蓆	zik6	zek6	0	145
+蓆	zek6	zik6	1	145
 蓇	gwat1		0	145
 蓈	long4		0	147
 蓉	jung4		0	105
@@ -19391,7 +19391,7 @@
 薘	daat6		0	145
 薙	tai3		0	148
 薚	tong1		0	148
-薛	sit3		0	104
+薛	sit3		0	105
 薜	bai6	baak3 bei6	0	160
 薝	zim1		0	147
 薞	syun1		0	149
@@ -20023,7 +20023,7 @@
 蠳	jing1		0	149
 蠴	syu4		0	205
 蠵	kwai4		0	146
-蠶	caam4		0	130
+蠶	caam4		0	131
 蠷	keoi4		0	151
 蠸	kyun4		0	148
 蠹	dou3		0	140
@@ -20194,7 +20194,7 @@
 裱	biu2		0	137
 裲	loeng5		0	146
 裳	soeng4		0	136
-裴	pui4		0	121
+裴	pui4		0	122
 裵	pui4		0	147
 裶	fei1		0	149
 裷	gwan2		0	151
@@ -20521,7 +20521,7 @@
 詒	ji4	doi6 toi5	0	141
 詓	heoi2		0	143
 詔	ziu3	ziu6	0	119
-評	ping4		0	113
+評	ping4		0	114
 詖	bei1	bei3 pei4	1	147
 詗	gwing2	hing3	1	147
 詘	wat1	zeot1	1	141
@@ -20632,7 +20632,7 @@
 諄	deon1	zeon1	0	142
 諅	gei1	gei6	1	149
 諆	hei1		0	146
-談	taam4		0	105
+談	taam4		0	106
 諈	zeoi3	zeoi6	1	150
 諉	wai2		0	141
 諊	guk1		0	152
@@ -20994,7 +20994,7 @@
 賅	goi1		0	144
 賆	pin4		0	154
 資	zi1		0	114
-賈	gaa2	gaa3 gu2	0	103
+賈	gaa2	gaa3 gu2	0	104
 賉	seot1		0	149
 賊	caak6		0	96
 賋	gaau2		0	150
@@ -21028,7 +21028,7 @@
 賧	daam6		0	144
 賨	cung4		0	146
 賩	cung4		0	152
-質	zat1	zi3	0	109
+質	zat1	zi3	0	110
 賫	zai1		0	153
 賬	zoeng3		0	113
 賭	dou2		0	105
@@ -21154,7 +21154,7 @@
 趰	ji5		0	205
 趲	zaan2	zyun2	0	144
 足	zuk1	zeoi3	0	97
-趴	paa1		0	109
+趴	paa1		0	110
 趵	paau3	baau3	0	142
 趶	fu3		0	151
 趷	gat6		0	135
@@ -21197,7 +21197,7 @@
 跠	ji4		0	152
 跡	zik1	zek3	0	119
 跢	ci4	do2 daai3 do1 do3	1	145
-跣	sin2		0	129
+跣	sin3	sin2	1	129
 跤	gaau1		0	132
 跥	do2		0	205
 跦	zyu1		0	148
@@ -21249,7 +21249,7 @@
 踛	luk6		0	147
 踜	ling4	ling6	1	151
 踝	waa5		0	159
-踞	geoi3		0	138
+踞	geoi3		0	139
 踟	ci4		0	146
 踠	jyun2		0	148
 踡	kyun4		0	146
@@ -21317,7 +21317,7 @@
 蹣	mun4	pun4	1	143
 蹤	zung1		0	117
 蹥	lin4		0	152
-蹦	bang1	baang6	0	117
+蹦	bang1	baang6	0	118
 蹧	zou1		0	198
 蹨	lim3	nim3	1	147
 蹩	bit6		0	160
@@ -21695,7 +21695,7 @@
 逯	luk6		0	141
 逰	jau4		0	146
 週	zau1		0	105
-進	zeon3		0	95
+進	zeon3		0	96
 逳	juk1		0	147
 逴	coek3		0	147
 逵	kwai4		0	111
@@ -21861,7 +21861,7 @@
 郣	but6		0	150
 郤	gwik1	kwik1	1	143
 郥	kwik1		0	148
-部	bou6		0	83
+部	bou6		0	84
 郩	haau4	ou2	1	149
 郪	cai1		0	144
 郫	pei4		0	144
@@ -21991,7 +21991,7 @@
 酫	cyut3		0	148
 酬	cau4		0	131
 酭	jau6		0	148
-酮	tung4		0	133
+酮	tung4		0	134
 酯	zi2		0	136
 酰	sin1		0	160
 酲	cing4		0	144
@@ -22312,7 +22312,7 @@
 銴	jeoi6	sai6 zai6	1	149
 銵	hang1		0	151
 銶	kau4		0	187
-銷	siu1		0	118
+銷	siu1		0	119
 銸	zip3		0	150
 銹	sau3		0	160
 銺	zong6		0	152
@@ -22401,7 +22401,7 @@
 錍	pai1		0	146
 錎	haam6		0	149
 錏	aa1	aa3	1	147
-錐	zeoi1	jeoi1	0	129
+錐	jeoi1	zeoi1	1	129
 錑	leoi6		0	144
 錒	aa3	o1	1	138
 錓	haang1		0	150
@@ -22885,7 +22885,7 @@
 闥	taat3	tip3	0	141
 闦	ngan4		0	205
 闧	jyun5		0	205
-阜	fau6		0	144
+阜	fau6		0	145
 阞	lak6		0	148
 阠	can2	seon3 san1	1	150
 阡	cin1		0	142
@@ -22938,7 +22938,7 @@
 陚	fu3		0	151
 陛	bai6		0	136
 陜	gip6	haap6	1	144
-陝	sim2		0	132
+陝	sim2		0	133
 陞	sing1		0	131
 陟	zik1		0	142
 陠	pou1		0	150
@@ -23028,7 +23028,7 @@
 隻	zek3		0	67
 隼	zeon2		0	139
 隿	jik6		0	150
-雀	zoek3	zoek2	0	112
+雀	zoek2	zoek3	1	112
 雁	ngaan6		0	122
 雂	kam4		0	151
 雃	hin1		0	149
@@ -23135,7 +23135,7 @@
 霯	dang6		0	151
 霰	sin3		0	141
 霱	wat6		0	148
-露	lou6	lau6	0	98
+露	lou6	lau6	0	99
 霳	lung4		0	148
 霴	doi6		0	150
 霵	zap1		0	151
@@ -23313,7 +23313,7 @@
 韰	haai6		0	149
 韱	cim1		0	148
 韲	zai1		0	152
-音	jam1		0	94
+音	jam1		0	95
 韴	zaap6		0	152
 韶	siu4		0	130
 韷	lyut3		0	151
@@ -23588,7 +23588,7 @@
 饈	sau1		0	140
 饉	gan2	gan6	0	142
 饊	saan2		0	142
-饋	gwai6	gwai3 kwai5	0	126
+饋	gwai6	gwai3 kwai5	0	127
 饌	zaan6		0	141
 饍	sin6		0	149
 饎	ci3		0	149
@@ -23809,7 +23809,7 @@
 驘	lo4		0	151
 驙	taan4	zin1	1	152
 驚	geng1	ging1	1	76
-驛	jik6		0	134
+驛	jik6		0	135
 驜	jip6		0	148
 驝	tok3		0	151
 驞	ban1	pan1	1	148
@@ -24109,7 +24109,7 @@
 鯇	waan5		0	143
 鯈	jau4	tiu4	1	147
 鯉	lei5		0	133
-鯊	saa1		0	142
+鯊	saa1		0	143
 鯋	saa1		0	147
 鯌	hou3		0	152
 鯍	mang4		0	153
@@ -24683,7 +24683,7 @@
 黌	hung4	waang4	1	144
 黍	syu2		0	141
 黎	lai4		0	82
-黏	nim1	nim4	1	112
+黏	nim4	nim1	1	112
 黐	ci1		0	106
 黑	hak1	haak1	0	83
 黒	hak1		0	140

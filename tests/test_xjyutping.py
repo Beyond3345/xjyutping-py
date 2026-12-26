@@ -357,10 +357,10 @@ SIMPLIFIED_VECTORS = """
 苧 traditional none 苧/cyu5/s
 苧 simplified none 苧/ning4/s
 苎麻 simplified simplified 苎/cyu5/s 麻/maa4/s
-我只有三只 auto none 我/ngo5/s 只有/zi2.jau5/w 三/saam1/s 只/zi2/s
+我只有三只 auto none 我/ngo5/s 只有/zi2.jau5/w 三/saam1/s 只/zek3/s
 这里有三只猫 auto simplified 这里/ze2.leoi5/w 有/jau5/s 三/saam1/s 只/zek3/s 猫/maau1/s
 這裏有三隻貓 auto traditional 這裏/ze2.leoi5/w 有/jau5/s 三/saam1/s 隻/zek3/s 貓/maau1/s
-呢度有三只猫，嗰度有兩隻狗 auto traditional 呢度/nei1.dou6/w 有/jau5/s 三/saam1/s 只/zi2/s 猫/maau1/s 嗰度/go2.dou6/w 有/jau5/s 兩/loeng5/s 隻/zek3/s 狗/gau2/s
+呢度有三只猫，嗰度有兩隻狗 auto traditional 呢度/nei1.dou6/w 有/jau5/s 三/saam1/s 只/zek3/s 猫/maau1/s 嗰度/go2.dou6/w 有/jau5/s 兩/loeng5/s 隻/zek3/s 狗/gau2/s
 """
 
 
@@ -397,6 +397,7 @@ def test_simplified_only_characters_in_traditional_text(jyutping):
 def test_detect_script(jyutping):
     assert jyutping.detect_script('这个') == 'simplified'
     assert jyutping.detect_script('這個') == 'traditional'
+    assert all(jyutping.detect_script(c) == 'simplified' for c in '黄抛匀')   # no listed word is spelt with them
     assert jyutping.detect_script('我只有三只') is None          # shared characters only
     assert jyutping.detect_script('Hello') is None
     assert jyutping.detect_script('馬来西亞華人') == 'traditional'  # a stray 来 is outvoted
@@ -407,9 +408,9 @@ def test_auto_by_paragraph(jyutping):
     the whole text, and a text without evidence is traditional."""
     assert [r for _, r in jyutping.annotate('這裏有三隻\n\n这里有三只')] == \
         ['ze2', 'leoi5', 'jau5', 'saam1', 'zek3', None, None, 'ze2', 'leoi5', 'jau5', 'saam1', 'zek3']
-    assert [r for _, r in jyutping.annotate('这个\n\n有三只')][-1] == 'zek3'
-    assert [r for _, r in jyutping.annotate('這個\n\n有三只')][-1] == 'zi2'
-    assert jyutping.get_jyutping('有三只') == 'jau5-saam1-zi2'
+    assert [r for _, r in jyutping.annotate('这个\n\n有叶')][-1] == 'jip6'
+    assert [r for _, r in jyutping.annotate('這個\n\n有叶')][-1] == 'hip3'
+    assert jyutping.get_jyutping('有叶') == 'jau5-hip3'
 
 
 def test_set_jyutping_both_scripts():
@@ -527,7 +528,7 @@ def test_parity_with_tex_package():
     parity_corpus.txt is plain text with \\setjyutping lines; it starts with
     the text of xjyutping-tex/tests/regression.tex, its commands resolved into
     the runs TeX makes of them.  parity_expected.txt is the debug log of
-    parity.tex (see there), frozen from xjyutping-tex 1.2.0.
+    parity.tex (see there), last regenerated 2026-12-26 from the working copy after xjyutping-tex 2.0.2.
     """
     j = Jyutping()
     corpus = (HERE / 'parity_corpus.txt').read_text(encoding='utf8')
@@ -609,11 +610,11 @@ def test_variation_selectors_keep_a_word(jyutping, c):
 @pytest.mark.parametrize('end', ['\n', '\r', '\r\n'])
 def test_paragraphs_of_every_line_end(jyutping, end):
     def last(breaks):
-        return jyutping.annotate('这个' + breaks + '這個這個，有三只')[-1][1]
-    assert last(end) == last(end + ' ' + end) == 'zi2'
-    text = '這個這個' + '%s' + '这个，有三只'
-    assert jyutping.annotate(text % end)[-1][1] == 'zi2'            # one paragraph
-    assert jyutping.annotate(text % (end + end))[-1][1] == 'zek3'   # two
+        return jyutping.annotate('这个' + breaks + '這個這個，有叶')[-1][1]
+    assert last(end) == last(end + ' ' + end) == 'hip3'
+    text = '這個這個' + '%s' + '这个，有叶'
+    assert jyutping.annotate(text % end)[-1][1] == 'hip3'           # one paragraph
+    assert jyutping.annotate(text % (end + end))[-1][1] == 'jip6'   # two
 
 
 def test_initials_take_lazy_and_script(jyutping):
@@ -704,3 +705,16 @@ def test_command_line():
     assert run('--tone-marks', 'none', '--splitter', '-', '--lazy', '我') == ['o']
     # a line per line; 里 is read in the script of its paragraph
     assert run(stdin='\ufeff这里\r\n里\n') == ['ze2 leoi5', 'leoi5']
+
+
+@pytest.mark.parametrize('text, reading', [
+    ('買到', 'dou2'), ('嚟到', 'dou3'),            # the character before
+    ('食到而家', 'dou3'),                          # the characters after come first
+    ('咁跳舞', 'gam2'), ('咁靚', 'gam3'), ('慢慢咁', 'gam2'),
+    ('使錢', 'sai2'), ('唔好使佢', 'si2'),           # ^, the start of the run
+    ('隻貓', 'zek3'), ('三只', 'zek3'), ('我只想', 'zi2'),
+])
+def test_context_rules(jyutping, text, reading):
+    """The reading of a character standing alone by the ones around it."""
+    c = next(c for c in '到咁使隻只' if c in text)
+    assert dict(jyutping.annotate(text))[c] == reading

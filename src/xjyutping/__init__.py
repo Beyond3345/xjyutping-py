@@ -101,6 +101,11 @@ class Jyutping:
         # when it stands alone before them (呢 before a classifier: ni1)
         nxt = d / 'next.tsv'
         self._next = dict(_table(nxt)) if nxt.exists() else {}
+        # the one or two characters before it and a character -> the reading
+        # of that character standing alone after them (買|到: dou2); ^ is the
+        # start of the run
+        before = d / 'prev.tsv'
+        self._before = dict(_table(before)) if before.exists() else {}
         self._longest: Dict[str, int] = {}                 # final char -> length
         for w in self._words:
             if len(w) > self._longest.get(w[-1], 0):
@@ -399,7 +404,12 @@ class Jyutping:
                            or self._next.get(base[i:i + 3]) or self._next.get(canon[i:i + 3])
                            or simp and self._snext.get(canon[i:i + 2])
                            or self._next.get(base[i:i + 2]) or self._next.get(canon[i:i + 2])
-                           or simp and i and self._prev.get(canon[i - 1:i + 1]))
+                           or simp and i and self._prev.get(canon[i - 1:i + 1])
+                           or i > 1 and (self._before.get(base[i - 2:i + 1])
+                                         or self._before.get(canon[i - 2:i + 1]))
+                           or i and (self._before.get(base[i - 1:i + 1])
+                                     or self._before.get(canon[i - 1:i + 1]))
+                           or not i and self._before.get('^' + base[i]))
                 if not reading:
                     reading = self._finals.get(base[i], default) if j == n else default
                 segments.append(Segment(typed[i], [reading], 'm' if polyphone else 's'))
