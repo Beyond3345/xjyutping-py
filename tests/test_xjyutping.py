@@ -528,7 +528,7 @@ def test_parity_with_tex_package():
     parity_corpus.txt is plain text with \\setjyutping lines; it starts with
     the text of xjyutping-tex/tests/regression.tex, its commands resolved into
     the runs TeX makes of them.  parity_expected.txt is the debug log of
-    parity.tex (see there), last regenerated 2026-12-26 from the working copy after xjyutping-tex 2.0.2.
+    parity.tex (see there), last regenerated 2026-12-26 with xjyutping-tex 2.1.0.
     """
     j = Jyutping()
     corpus = (HERE / 'parity_corpus.txt').read_text(encoding='utf8')

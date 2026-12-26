@@ -25,7 +25,7 @@ publishes it to PyPI through trusted publishing.
 
 # Part I: Releases
 
-## [Unreleased]
+## [2.2.0] - 2026-12-26
 
 ### Added
 
@@ -36,29 +36,29 @@ publishes it to PyPI through trusted publishing.
   dou2 "manage to" in 買到 and 諗到 but dou3 in 嚟到, 咁 is gam2 after an
   adverb (慢慢咁) and at the start of a sentence, and 只 is zek3 after a
   number.
-- words.hk (粵典) is a source of the build. It adds 394 words.
+- words.hk (粵典) is a source of the build. It adds 385 words.
 
 ### Changed
 
-- About 960 rules by the characters after a character (368 before) and 380 by
-  those before it, for 咁, 到, 上, 下, 為, 當, 請, 成, 使, 吓, 只, 着 and other
-  characters. They were written from the errors in fresh transcripts and in
-  the tuning half of HKCanCor. On 1 360 characters with more than one
-  reading, drawn at random and kept sealed, the errors fell from 39 to 27. On
-  the held-out half of HKCanCor they fell from 1 318 to 1 143 of 72 250
-  characters, leaving out particles the corpus spells by convention.
+- About 1 150 rules by the characters after a character (368 before) and 590 by
+  those before it, for 咁, 到, 上, 下, 為, 當, 請, 成, 使, 吓, 只, 着, 樓, 片, 種,
+  魚 and other characters. They were written from the errors in fresh
+  transcripts, in the tuning half of HKCanCor and in 60% of the example
+  sentences of the full words.hk data, whose text is not included.
+- 房 alone is fong2 (入房), but fong4 in 房租, 房地 and 房貸, and 匿, 剩, 搓, 漚 and
+  a few others take their colloquial reading alone.
 - 只 for 隻 is zek3 in traditional text too (三只貓); 只 "only" stays zi2.
-- The classifier 位 is wai2 (兩位), as in all of HKCanCor. The judges of the
-  test sentences were split between wai2 and wai6.
-- About 250 readings of words, after comparing the list with words.hk, such as
+- 位 alone is wai2 (兩位, 個位), as in all of HKCanCor, but wai6 after an ordinal
+  (第一位). The judges of the test sentences were split between wai2 and wai6
+  for the classifier.
+- About 450 readings of words, after comparing the list with words.hk, such as
   寧願 jyun2, 打聽 ting3 and 軍隊 deoi2, and older shapes of characters (眞, 敎,
   靑) that now find the words spelt with the usual ones.
-- More rules and about 200 word readings, after comparing the package with the
-  example sentences of the full words.hk data (used as a test only, its text is
-  not included). 房 alone is fong2 and 位 wai2; 樓, 片, 種, 魚 and others follow
-  their neighbours. On the held-out half of HKCanCor the errors fell further,
-  from 1 143 to 1 091. On words.hk entries kept out of the tuning they fell
-  from 1 824 to 1 647 of 134 191 characters.
+- Fewer errors on text kept out of the tuning: 1 091 instead of 1 318 in 72 250
+  characters of HKCanCor, leaving out particles the corpus spells by
+  convention; 1 647 instead of 2 052 in 134 191 characters of words.hk; and 25
+  instead of 39 in 1 360 characters with more than one reading, drawn at
+  random.
 
 ## [2.1.0] - 2026-12-23
 
