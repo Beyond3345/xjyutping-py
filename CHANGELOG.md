@@ -53,6 +53,12 @@ publishes it to PyPI through trusted publishing.
 - About 250 readings of words, after comparing the list with words.hk, such as
   寧願 jyun2, 打聽 ting3 and 軍隊 deoi2, and older shapes of characters (眞, 敎,
   靑) that now find the words spelt with the usual ones.
+- More rules and about 200 word readings, after comparing the package with the
+  example sentences of the full words.hk data (used as a test only, its text is
+  not included). 房 alone is fong2 and 位 wai2; 樓, 片, 種, 魚 and others follow
+  their neighbours. On the held-out half of HKCanCor the errors fell further,
+  from 1 143 to 1 091. On words.hk entries kept out of the tuning they fell
+  from 1 824 to 1 647 of 134 191 characters.
 
 ## [2.1.0] - 2026-12-23
 

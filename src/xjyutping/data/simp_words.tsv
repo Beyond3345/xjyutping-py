@@ -102,7 +102,6 @@
 主乾	zyu2 gon3	160
 主仆	zyu2 buk6	131
 乃裏	naai5 lei5	147
-乜嘢新絲蘿卜皮	mat1 je5 san1 si1 lo4 baak6 pei5	205
 乜嘢新鮮蘿卜皮	mat1 je5 san1 sin1 lo4 baak6 pei5	205
 九裏	gau2 lei5	141
 九龍表行	gau2 lung4 biu2 haang4	154
@@ -295,7 +294,7 @@
 佔夢	zim1 mung6	145
 佔射	zim1 se6	152
 佔強	zim1 koeng4	144
-佔房	zim1 fong4	144
+佔房	zim1 fong2	144
 佔拜	zim1 baai3	160
 佔斷	zim1 tyun5	145
 佔星師	zim3 sing1 si1	143
@@ -361,7 +360,6 @@
 內髒	noi6 zong6	121
 全須全尾兒	cyun4 sou1 cyun4 mei5 ji4	205
 全鬥煥	cyun4 dau2 wun6	144
-兩只牌	loeng5 zek3 paai2	156
 兩撇須	loeng5 pit3 sou1	205
 八仙臺	baat3 sin1 toi2	205
 八字須	baat3 zi6 sou1	205
@@ -380,9 +378,8 @@
 兼並	gim1 ping3	135
 兼聽則明偏信則暗	gim1 teng1 zak1 ming4 pin1 seon3 zak1 am3	149
 冇事冇乾	mou5 si6 mou5 gon3	164
-冇捱冇憑	mou5 ngai1 mou5 bang6	205
+冇捱冇憑	mou5 aai1 mou5 bang6	205
 冇煉用	mou5 lin2 jung6	205
-冇釐心機	mou5 lai4 sam1 gei1	205
 再乾	zoi3 gon3	142
 冚席瞓石	ham6 zek6 fan3 sek6	205
 冚鬥	kam2 dau2	205
@@ -443,7 +440,9 @@
 劃龍舟	waa4 lung4 zau1	143
 劈裏	pek3 lei5	143
 劉佔吉	lau4 zim1 gat1	165
+劉阮上天臺	lau4 jyun2 soeng6 tin1 toi2	159
 劍杆	gim3 gon3	143
+力行雞	lik6 hang4 gai1	205
 加裏	gaa1 lei5	139
 加裏寧格勒	gaa1 lei5 ning4 gaak3 lak6	144
 加裏肋亞	gaa1 lei5 lak6 aa3	148
@@ -517,7 +516,7 @@
 只立	zek3 laap6	145
 只聲不出	zek3 seng1 bat1 ceot1	163
 只舖	zi2 pou1	146
-只言片字	zek3 jin4 pin3 zi6	148
+只言片字	zek3 jin4 pin2 zi6	148
 只言片語	zek3 jin4 pin3 jyu5	140
 只身	zek3 san1	132
 只輪不反	zek3 leon4 bat1 faan2	157
@@ -593,7 +592,6 @@
 咀咽	zeoi2 jin3	154
 咁了解	gam3 liu5 gaai2	135
 和平裏	wo4 ping4 lei5	140
-咪表	mai1 biu1	205
 咽下	jin3 haa6	137
 咽不了	jin3 bat1 liu5	150
 咽了	jin3 liu5	141
@@ -616,6 +614,7 @@
 哲裏木	zit3 lei5 muk6	205
 唔上得大臺	m4 soeng5 dak1 daai6 toi2	205
 唔復	m4 fuk1	185
+唔着	m4 zoek6	124
 唔舍得	m4 se2 dak1	106
 唔食人間煙火	ng4 sik6 jan4 gaan1 jin1 fo2	205
 唾沫直咽	toe5 mut6 zik6 jin3	205
@@ -733,6 +732,7 @@
 大欖湧	daai6 laam5 cung1	205
 大湧	daai6 cung1	205
 大瀝	daai6 lik6	205
+大煙囪	daai6 jin1 cung1	205
 大腸杆菌	daai6 coeng4 gon3 kwan2	138
 大舖癮	daai6 pou1 jan5	178
 大蠟	daai6 caa3	147
@@ -842,6 +842,7 @@
 師爺須	si1 je4 sou1	205
 席嗲	zek6 de1	205
 席攝底	zek6 sip3 dai2	205
+席棚	zek6 paang4	146
 席西	zek6 sai1	205
 席飯	zek6 bung6	205
 帶扣	daai2 kau3	205
@@ -1051,6 +1052,7 @@
 戚墅堰區	cik1 seoi6 jin2 keoi1	142
 戚裏	cik1 lei5	146
 戰鬥部	zin3 dau2 bou6	205
+房舖租售	fong4 pou3 zou1 sau6	205
 所乾	so2 gon3	143
 手不松	sau2 bat1 sung1	149
 手工臺	sau2 gung1 toi2	148
@@ -1165,7 +1167,7 @@
 捱宰	aai1 zoi2	205
 捱家	aai1 gaa1	142
 捱山塞海	aai1 saan1 sak1 hoi2	152
-捱憑	aai1 beng6	205
+捱憑	aai1 bang6	205
 捱憑椅	aai1 peng1 ji2	205
 捱戶	aai1 wu6	142
 捱批	aai1 pai1	142
@@ -1307,6 +1309,7 @@
 晒哋	saai3 dei2	178
 晒地	saai3 dei2	152
 晒席	saai3 zek6	205
+晒晾	saai3 long6	205
 晒棚	saai3 paang2	172
 晒衣繩	saai3 ji1 sing4	146
 晒衫夾	saai3 saam1 gip2	205
@@ -1516,7 +1519,6 @@
 樂裏	lok6 lei5	205
 標佔	biu1 zim1	149
 標志	biu1 zi3	117
-標志位	biu1 zi3 wai2	205
 標裏鎮	biu1 lei5 zan3	205
 樠溪	mun4 hai4	205
 模裏西斯	mou4 lei5 sai1 si1	148
@@ -1588,9 +1590,11 @@
 浚縣	seon3 jyun6	142
 浪琴表	long6 kam4 biu1	143
 浮松	fau4 sung1	150
+海上臺風警報	hoi2 soeng6 toi4 fung1 ging2 bou3	151
 海裏海外	hoi2 leoi5 hoi2 ngoi6	198
 液晶表	jik6 zing1 biu1	146
 淚眼蒙矓	leoi6 ngaan5 mung4 lung4	149
+深海煙囪	sam1 hoi2 jin1 cung1	205
 深湧	sam1 cung1	205
 清杆運動	cing1 gon3 wan6 dung6	205
 清臺	cing1 toi2	143
@@ -1609,7 +1613,7 @@
 滴裏搭拉	dik6 ne1 daap3 laai1	205
 滷水鴨	lou5 seoi2 aap2	205
 滿洲裏	mun5 zau1 lei5	141
-漚郁	au1 wat1	152
+漚郁	au3 wat1	152
 漿水面	zoeng1 seoi2 min6	205
 潕溪	mou5 hai4	205
 潛丘札記	cim4 jau1 zaap3 gei3	205
@@ -1622,6 +1626,7 @@
 火繩杆	fo2 sing2 gon3	173
 火鬥	fo2 dau2	147
 炊煙嫋嫋	ceoi1 jin1 niu5 niu5	143
+炕席	kong3 zek6	146
 炕面包	hong3 min6 baau1	205
 烏裏	wu1 lei5	144
 烏釐單刀	wu1 lei1 daan1 dou1	205
@@ -1638,7 +1643,6 @@
 煉爆春袋	lin2 baau3 ceon1 doi2	205
 煉贏	lin2 jeng4	205
 煉車	lin2 ce1	205
-煙囪	jin1 cung1	205
 煙子	jin2 zi2	205
 煙杆	jin1 gon3	144
 煙袋杆兒	jin1 doi2 gon3 ji4	151
@@ -1646,7 +1650,7 @@
 煙霧彌漫	jin1 mou6 nei4 maan6	205
 煙鬥	jin1 dau2	139
 煤氣表	mui4 hei3 biu1	205
-照相乾片	ziu3 soeng2 gon1 pin3	205
+照相乾片	ziu3 soeng2 gon1 pin2	205
 煩復	faan4 fuk1	149
 煮粥焚須	zyu2 zuk1 fan4 sou1	152
 熅鬥	wan1 dau2	205
@@ -1664,11 +1668,12 @@
 爲的是	wai6 dik1 si6	170
 爲荷	wai6 ho4	205
 父乾	fu6 gon3	149
+牀席	cong4 zek6	146
 牀板跳上席	cong4 baan2 tiu3 soeng5 zek6	205
 牀舖	cong4 pou1	131
 牀舖被席	cong4 pou1 pei5 zek6	168
 片言只語	pin3 jin4 zek3 jyu5	143
-片語只辭	pin3 jyu5 zek3 ci4	159
+片語只辭	pin2 jyu5 zek3 ci4	159
 牖裏	jau5 lei5	151
 牙簽樓	ngaa4 cim1 lau2	205
 牛只	ngau4 zek3	141
@@ -1781,6 +1786,7 @@
 眼蒙蒙	ngaan5 mung4 mung4	164
 眼鏡舖	ngaan5 geng2 pou2	168
 着緊	zoek6 gan2	126
+着龍袍唔似太子	zoek3 lung4 pou4 m4 ci5 taai3 zi2	205
 睡眼蒙矓	seoi6 ngaan5 mung4 lung4	148
 睡舖	seoi6 pou1	205
 瞀裏	mau6 lei5	205
@@ -1800,7 +1806,6 @@
 碼表	maa5 biu1	141
 磨爛席	mo4 laan6 zek6	205
 示復	si6 fuk1	151
-神曲茶	san4 guk1 caa4	149
 神經乾	san4 ging1 gon3	142
 神裏	san4 lei5	205
 福生於微	fuk1 saang1 jyu1 mei4	155
@@ -1831,6 +1836,7 @@
 窮鼠齧狸	kung4 syu2 jit6 lei4	205
 竊佔	sit3 zim1	149
 童仆	tung4 buk6	145
+竹席	zuk1 zek6	143
 笆鬥	baa1 dau2	146
 答復	daap3 fuk1	121
 筲鬥	saau1 dau2	165
@@ -1890,6 +1896,7 @@
 纖夫	hin1 fu1	142
 纖戶	hin1 wu6	157
 纖道	hin1 dou6	205
+羅釐	lo3 li1	205
 羅鬥	lo4 dau2	205
 羊咩須	joeng4 me1 sou1	205
 羊須瘡	joeng4 sou1 cong1	154
@@ -1909,6 +1916,7 @@
 老虎頭上叮蝨乸	lou5 fu2 tau4 soeng6 deng1 sat1 naa2	205
 老鬥	lou5 dau2	146
 老麼	lou5 jiu1	205
+老齧齧	lou5 nget4 nget4	205
 考核	haau2 hat6	120
 聖修伯裏	sing3 sau1 baak3 lei5	148
 聖餐臺	sing3 caan1 toi4	153
@@ -2079,7 +2087,6 @@
 華裏	waa4 lei5	141
 菲舍爾	fei1 se2 ji5	143
 萊裏達	loi4 lei5 daat6	149
-萬只牌	maan6 zek3 paai2	205
 萬壇	maan6 taam4	205
 萬年歷表	maan6 nin4 lik6 biu1	146
 萬裏	maan6 lei5	140
@@ -2090,6 +2097,7 @@
 葉韻	hip6 wan5	144
 葛裏芬	got3 lei5 fan1	150
 董裏府	dung2 lei5 fu2	150
+葦席	wai5 zek6	145
 蒙忪	mung1 sung1	205
 蒙松雨	mung4 sung1 jyu5	152
 蒙豬眼	mung1 zyu1 ngaan5	205
@@ -2149,7 +2157,6 @@
 衍聲復詞	jin5 sing1 fuk1 ci4	205
 街裏街坊	gaai1 lei5 gaai1 fong1	148
 衝涼	cung1 loeng4	101
-衝涼房	cung1 loeng4 fong2	138
 衝涼舖	cung1 loeng4 pou2	205
 衝澡	cung1 cou3	143
 衝着	cung1 zoek6	178
@@ -2186,7 +2193,6 @@
 袋表	doi6 biu1	147
 被乾	bei6 gon3	144
 被復	bei6 fuk1	145
-被舖	pei5 pou1	142
 被頭散發	pei5 tau4 saan2 faat3	154
 裁並	coi4 ping3	147
 裏乘	lei5 sing4	205
@@ -2478,6 +2484,7 @@
 鐘意	zung1 ji3	77
 鐘表	zung1 biu1	133
 鐘表行	zung1 biu1 hong2	146
+鐘點房	zung1 dim2 fong4	205
 鑽杆	zyun3 gon3	142
 長乾裏	coeng4 gon1 lei5	205
 長籲	coeng4 jyu1	142
@@ -2557,8 +2564,8 @@
 靠吓	kaau3 haak3	166
 靠舖牛力	kaau3 pou1 ngau4 lik6	205
 面包	min6 baau1	110
-面包片	min6 baau1 pin2	142
-面房裏	min6 fong4 lei5	205
+面包房	min6 baau1 fong4	142
+面房裏	min6 fong2 lei5	205
 面條	min6 tiu2	125
 面條兒	min6 tiu4 ji4	146
 面白無須	min6 baak6 mou4 sou1	147
