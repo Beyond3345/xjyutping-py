@@ -2,7 +2,7 @@
 
 [![PyPI](https://img.shields.io/pypi/v/xjyutping)](https://pypi.org/project/xjyutping/)
 
-Version 2.1.0 (2026-12-23). Versions follow
+Version 2.2.0 (2026-12-26). Versions follow
 [Semantic Versioning](https://semver.org), and the history of the project is
 kept in
 [`CHANGELOG.md`](https://github.com/Beyond3345/xjyutping-py/blob/main/CHANGELOG.md).
@@ -289,18 +289,21 @@ in 嚟到.
 We measured the accuracy on seven corpora. The Hong Kong Cantonese Corpus
 (HKCanCor) is a corpus of conversation recorded in the 1990s whose 161 045
 characters were annotated with Jyutping by hand. On the half of its files
-that was kept out of the tuning, the package reads 95.9% of the characters
-correctly (94.0% in 1.2.0) and 98.2% of the characters outside
+that was kept out of the tuning, the package reads 96.0% of the characters
+correctly (94.0% in 1.2.0) and 98.3% of the characters outside
 sentence-final particles and interjections, while ToJyutping 3.2.0 reads
 92.6% and 96.1%. On the particles of CantoMap, which were transcribed by ear,
-it reads 97.5% (79.0% in 1.2.0, 83.0% for ToJyutping). On fresh sentences of
+it reads 97.6% (79.0% in 1.2.0, 83.0% for ToJyutping). On fresh sentences of
 SpiCE, MagicHub and WenetSpeech-Yue, where the systems disagree, the reading
 of xjyutping was judged right in 95.3% of the cases (94.9% in 1.3.0), against
 60.7% for ToJyutping. In December 2026 we also drew 1 360 characters at
 random from such sentences, among those that have more than one reading, and
 had language models judge them blind. We did not look at the errors while the
-rules were written. The package read 98.0% of them correctly, against 97.1% for 2.1.0 and 94.2% for
-ToJyutping.
+rules were written. The package read 98.2% of them correctly, against
+97.1% for 2.1.0 and 94.2% for ToJyutping. On the example sentences of 40% of the
+entries of words.hk, which were kept out of the tuning, it read 98.8% of
+134 191 characters correctly, against 98.5% for 2.1.0, leaving out particles
+and counting either reading as right where words.hk gives a word two.
 
 On the [yue-g2p-benchmark](https://github.com/hon9kon9ize/yue-g2p-benchmark)
 of hon9kon9ize, which asks for the reading of one character in each of 2 128
@@ -368,7 +371,11 @@ We also thank the authors of the data sources,
   分部分音廣話九聲字宗 (1914),
 - the editors and contributors of [words.hk](https://words.hk) (粵典), whose
   [word list](https://words.hk/faiman/analysis/) is in the public domain,
-  for about 400 more words and for the corrections of about 250 readings,
+  for about 400 more words and for the corrections of about 450 readings. The
+  example sentences of the full data (© 2015–2025 Hong Kong Lexicography
+  Limited, [Non-Commercial Open Data License](https://words.hk/base/hoifong/))
+  were used to find and test wrong readings, and none of their text is
+  included,
 - Aaron Tan, for [Jyut Dictionary](https://github.com/aaronhktan/jyut-dict),
   which distributes CC-Canto (© 2015–17 Pleco Inc.,
   [cantonese.org](https://cantonese.org), CC BY-SA 3.0) and the Cantonese
